@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Godot</title>
+    <h1 class="main-title">Современные приложения для разработки</h1>
+    <link rel="stylesheet" href="style_mobile.css">
+</head>
+<body>
+    <header class="main-header">
+        <div class="container">
+            <h1 class="logo">Godot Engine</h1>
+        </div>
+    </header>
+
+    <!-- Кнопка мобильной навигации и затемнение фона -->
+    <button class="sidebar-toggle" type="button" 
+        aria-label="Открыть меню"        
+        aria-expanded="false" 
+        aria-controls="site-sidebar" 
+        onclick="toggleSidebar()">
+        
+        <span class="menu-icon" aria-hidden="true">☰</span>
+        <span class="toggle-label">Меню</span>
+    </button>
+    <div class="sidebar-overlay" onclick="closeSidebar()" aria-hidden="true"></div>
+
+    <!-- Основной двухколоночный контейнер -->
+    <div class="doc-container">
+
+        <!-- ЛЕВАЯ ПАНЕЛЬ: Навигация-->
+        <aside class="sidebar" id="site-sidebar">
+            <!--Список вкладок-->
+            <div class="sidebar-title">Содержание</div>
+            <nav class="sidebar-nav">
+                <button class="nav-item active" onclick="showTab('intro', this)">
+                    <span class="nav-num">1.</span> Введение и актуальность
+                </button>
+                <button class="nav-item" onclick="showTab('architecture', this)">
+                    <span class="nav-num">2.</span> Архитектура (Nodes & SceneTree)
+                </button>
+                <button class="nav-item" onclick="showTab('languages', this)">
+                    <span class="nav-num">3.</span> Языки (GDScript / C# / GDExtension)
+                </button>
+                <button class="nav-item" onclick="showTab('licensing', this)">
+                    <span class="nav-num">4.</span> Лицензирование и Open Source
+                </button>
+                <button class="nav-item" onclick="showTab('demo', this)">
+                    <span class="nav-num">5.</span> WebGL / Интерактивное Demo
+                </button>
+            </nav>
+        </aside>
+
+        <!-- ПРАВАЯ ЧАСТЬ: Менпощийся контент вкладок -->
+        <main class="content-area">
+
+            <!-- Вкладка 1: Введение -->
+            <section id="tab-intro" class="tab-content active">
+                <h2>1. Введение и актуальность</h2>
+                <p>
+                    В данном разделе рассматривается тенденция развития современных средств разработки 
+                    игрового и интерактивного ПО, а также место Godot Engine в современной экосистеме.
+                </p>
+                <div class="callout info">
+                    <strong>Примечание:</strong> Godot Engine распространяется по свободной лицензии MIT, 
+                    что делает его уникальным решением среди коммерческих аналогов.
+                </div>
+            </section>
+
+            <!-- Вкладка 2: Архитектура -->
+            <section id="tab-architecture" class="tab-content">
+                <h2>2. Архитектурные особенности Godot Engine</h2>
+                <p>
+                    Основной концепцией Godot является дерево сцен (Scene Tree) и узлы (Nodes). 
+                    Каждый объект в игре представлен в виде специализированного узла.
+                </p>
+            </section>
+
+            <!-- Вкладка 3: Языки -->
+            <section id="tab-languages" class="tab-content">
+                <h2>3. Скриптовые языки и расширения</h2>
+                <p>
+                    Godot предоставляет гибкость выбор языка: легкий GDScript, строгий C# или низкоуровневые C++ модули через GDExtension.
+                </p>
+            </section>
+
+            <!-- Вкладка 4: Лицензирование -->
+            <section id="tab-licensing" class="tab-content">
+                <h2>4. Экономические и правовые аспекты</h2>
+                <p>
+                    Сравнение проприетарных моделей монетизации (Unity, Unreal Engine) и модели с открытым исходным кодом (MIT).
+                </p>
+            </section>
+
+            <!-- Вкладка 5: WebGL Demo -->
+            <section id="tab-demo" class="tab-content">
+                <h2>5. Интерактивная демонстрация (WebAssembly)</h2>
+                <p>Ниже представлена встроенная сборка проекта, экспортированная из Godot Engine 4 в WebGL/WASM:</p>
+                <div class="webgl-frame-placeholder">
+                    <!-- Сюда потом вставим <iframe src="build/index.html"> -->
+                    <p>[ Место для WebGL-окна игры / механики ]</p>
+                </div>
+            </section>
+
+        </main>
+
+    </div>
+
+    <!-- Подвал документации -->
+    <footer class="doc-footer">
+        <p>Разработка HTML/CSS/JS</p>
+    </footer>
+
+    <!-- Минимальный JS для переключения вкладок -->
+    <script>
+        function showTab(tabId, element) {
+            // 1. Скрываем все вкладки контента
+            const tabs = document.querySelectorAll('.tab-content');
+            tabs.forEach(tab => tab.classList.remove('active'));
+
+            // 2. Убираем активный класс у всех кнопок слева
+            const buttons = document.querySelectorAll('.nav-item');
+            buttons.forEach(btn => btn.classList.remove('active'));
+
+            // 3. Показываем нужную вкладку и подсвечиваем нажатую кнопку
+            document.getElementById('tab-' + tabId).classList.add('active');
+            element.classList.add('active');
+
+            // На телефоне закрываем меню после выбора раздела
+            closeSidebar();
+        }
+
+        function toggleSidebar() {
+            const sidebar = document.querySelector('.sidebar');
+            const toggle = document.querySelector('.sidebar-toggle');
+            const isOpen = sidebar.classList.toggle('open');
+
+            toggle.setAttribute('aria-expanded', String(isOpen));
+            toggle.setAttribute('aria-label', isOpen ? 'Закрыть меню' : 'Открыть меню');
+            document.body.classList.toggle('sidebar-open', isOpen);
+        }
+
+        function closeSidebar() {
+            const sidebar = document.querySelector('.sidebar');
+            const toggle = document.querySelector('.sidebar-toggle');
+
+            sidebar.classList.remove('open');
+            toggle.setAttribute('aria-expanded', 'false');
+            toggle.setAttribute('aria-label', 'Открыть меню');
+            document.body.classList.remove('sidebar-open');
+        }
+    </script>
+
+</body>
+</html>

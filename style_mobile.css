@@ -1,0 +1,247 @@
+/* Сброс базовых отступов */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html, body {
+    height: 100%;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: #DFDFDF;
+    background-color: #25282B;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* Шапка */
+.doc-header {
+    background-color: #3f526b; 
+    color: #ffffff;
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo-badge {
+    background: #478cbf;
+    padding: 3px 8px;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    font-weight: bold;
+    margin-right: 10px;
+}
+
+.doc-title {
+    display: inline;
+    font-size: 1.2rem;
+}
+
+/* Двухколоночный макет */
+.doc-container {
+    display: flex;
+    flex: 1;
+    flex-direction: column; /* На мобилках всё в колонку */
+}
+
+/* ЛЕВАЯ ПАНЕЛЬ (Сайдбар) */
+.sidebar {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 101;
+    width: 280px;
+    overflow-y: auto;
+    background-color: #333639;
+    color: #d1d5db;
+    padding: 20px 0;
+    flex-shrink: 0;
+    transform: translateX(-100%);
+    transition: transform 0.3s ease;
+}
+
+/* Узкая плашка, видимая на телефоне */
+.sidebar-toggle {
+    display: flex;
+    position: fixed;
+    z-index: 103;
+    left: 0;
+    top: 45%; /*позиция*/
+    width: 34px;
+    min-height: 82px;
+    padding: 10px 6px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border: 0;
+    border-radius: 0 10px 10px 0;
+    background: #478cbf;
+    color: #fff;
+    box-shadow: 2px 3px 12px rgba(0, 0, 0, 0.25);
+    cursor: pointer;
+    transition: left 0.3s ease;
+}
+
+.menu-icon {
+    font-size: 20px;
+    line-height: 1;
+}
+
+.toggle-label {
+    writing-mode: vertical-rl;
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.sidebar-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background: rgba(0, 0, 0, 0.45);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.sidebar.open {
+    transform: translateX(0);
+}
+
+body.sidebar-open .sidebar-overlay {
+    opacity: 1;
+    visibility: visible;
+}
+
+body.sidebar-open .sidebar-toggle {
+    left: 280px;
+}
+
+.sidebar-title {
+    padding: 0 20px 10px 20px;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #8f9ba8;
+    border-bottom: 1px solid #3e4a5b;
+    margin-bottom: 10px;
+}
+
+.sidebar-nav {
+    display: flex;
+    flex-direction: column;
+}
+
+.nav-item {
+    background: none;
+    border: none;
+    color: #c2c9d6;
+    padding: 12px 20px;
+    text-align: left;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+    width: 100%;
+}
+
+.nav-item:hover {
+    background-color: #3a4759;
+    color: #ffffff;
+}
+
+.nav-item.active {
+    background-color: #478cbf; /* Активная кнопка */
+    color: #ffffff;
+    font-weight: bold;
+}
+
+.nav-num {
+    opacity: 0.1;
+    margin-right: 5px;
+}
+
+/* ПРАВАЯ ПАНЕЛЬ (Контент) */
+.content-area {
+    width: 100%; /* Контент занимает всю ширину экрана! */
+
+    flex: 1;
+    padding: 40px;
+    background-color: #2E3236;
+}
+
+/* Для ПК (когда экран становится шире, например, от 768px и выше) */
+@media (min-width: 768px) {
+    .doc-container {
+        flex-direction: row; /* Возвращаем двухколоночную схему */
+    }
+    
+    .sidebar-toggle {
+        visibility: hidden;
+    }
+
+    .sidebar {
+        position: static;
+        transform: none;
+        width: 280px; /* Фиксированная ширина сайдбара на ПК */
+    }
+}
+
+/* Переключение вкладок */
+.tab-content {
+    display: none; /* По умолчанию скрыты */
+}
+
+.tab-content.active {
+    display: block; /* Показываем только активную */
+}
+
+/* Оформление текста доков */
+.tab-content h2 {
+    margin-bottom: 15px;
+    color: #1e293b;
+    border-bottom: 2px solid #e2e8f0;
+    padding-bottom: 8px;
+}
+
+.tab-content p {
+    line-height: 1.6;
+    margin-bottom: 15px;
+    color: #475569;
+}
+
+/* Блок плашки info */
+.callout.info {
+    background-color: #377aa7;
+    padding: 12px 16px;
+    margin: 20px 0;
+    border-radius: 0 4px 4px 0;
+}
+
+/* Заглушка под WebGL */
+.webgl-frame-placeholder {
+    width: 100%;
+    height: 400px;
+    background-color: #0f172a;
+    color: #94a3b8;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    margin-top: 15px;
+}
+
+/* Подвал */
+.doc-footer {
+    background-color: #1e293b;
+    color: #94a3b8;
+    text-align: center;
+    padding: 15px;
+    font-size: 0.85rem;
+}

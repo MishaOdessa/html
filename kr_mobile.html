@@ -54,9 +54,32 @@
 
         <!-- ПРАВАЯ ЧАСТЬ: Менпощийся контент вкладок -->
         <main class="content-area">
-
             <!-- Вкладка 1: Введение -->
             <section id="tab-intro" class="tab-content active">
+
+                <div class="auth-stage">
+                    <form class="glass-auth-card" onsubmit="event.preventDefault()">
+                        <h2>Регистрация</h2>
+
+                        <div class="auth-field">
+                            <label for="auth-email" class="visually-hidden">Почта</label>
+                            <input id="auth-email" type="email" placeholder="Почта" required>
+                        </div>
+
+                        <div class="auth-field">
+                            <label for="auth-password" class="visually-hidden">Пароль</label>
+                            <input id="auth-password" type="password" placeholder="Пароль" required>
+                        </div>
+
+                        <button type="submit" class="auth-submit">Войти</button>
+
+                        <div class="auth-links">
+                            <p>Забыли пароль? <a href="#">Перейти</a></p>
+                            <p>Ещё нет аккаунта? <a href="#">Зарегистрироваться</a></p>
+                        </div>
+                    </form>
+                </div>
+                
                 <h2>1. Введение и актуальность</h2>
                 <p>
                     В данном разделе рассматривается тенденция развития современных средств разработки 
@@ -65,6 +88,88 @@
                 <div class="callout info">
                     <strong>Примечание:</strong> Godot Engine распространяется по свободной лицензии MIT, 
                     что делает его уникальным решением среди коммерческих аналогов.
+                </div>
+
+                <!-- карточки с градиентом -->
+                <div class="glass-cards-row">
+                    <article class="glass-card" style="--grad-1: #ff2a5f; --grad-2: #ff9900; --glow-color: rgba(255, 80, 40, 0.45);">
+                        <div class="glass-card-body">
+                            <h3>Узлы и сцены</h3>
+                            <p>Дерево узлов SceneTree позволяет собирать сложные игровые объекты из переиспользуемых компонентов.</p>
+                            <a href="#" class="glass-btn">Подробнее</a>
+                        </div>
+                    </article>
+
+                    <article class="glass-card" style="--grad-1: #e01e7a; --grad-2: #1d9bf0; --glow-color: rgba(120, 60, 220, 0.45);">
+                        <div class="glass-card-body">
+                            <h3>GDScript и C++</h3>
+                            <p>Быстрое прототипирование на GDScript сочетается с высокой производительностью через C# и GDExtension.</p>
+                            <a href="#" class="glass-btn">Подробнее</a>
+                        </div>
+                    </article>
+
+                    <article class="glass-card" style="--grad-1: #00d2ff; --grad-2: #39ff14; --glow-color: rgba(0, 230, 140, 0.45);">
+                        <div class="glass-card-body">
+                            <h3>Экспорт в Web</h3>
+                            <p>Сборка проектов под WebAssembly открывает доступ к интерактивным демо прямо в окне браузера.</p>
+                            <a href="#" class="glass-btn">Подробнее</a>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="focus-cards-row">
+                    <article class="focus-card" style="--accent-grad: linear-gradient(135deg, #f59e0b, #fbbf24); --accent-solid: #f59e0b;">
+                        <div class="focus-card-top">01</div>
+                        <div class="focus-card-body">
+                            <h3>SceneTree</h3>
+                            <p>Иерархия узлов позволяет структурировать логику, физику и интерфейс сцены без жёсткой связности.</p>
+                            <a href="#" class="focus-btn">Подробнее</a>
+                        </div>
+                    </article>
+
+                    <article class="focus-card" style="--accent-grad: linear-gradient(135deg, #db2777, #ec4899); --accent-solid: #db2777;">
+                        <div class="focus-card-top">02</div>
+                        <div class="focus-card-body">
+                            <h3>Сигналы</h3>
+                            <p>Механизм сигналов обеспечивает слабую связанность между узлами при событиях, таймерах и UI-действиях.</p>
+                            <a href="#" class="focus-btn">Подробнее</a>
+                        </div>
+                    </article>
+
+                    <article class="focus-card" style="--accent-grad: linear-gradient(135deg, #7c3aed, #a855f7); --accent-solid: #7c3aed;">
+                        <div class="focus-card-top">03</div>
+                        <div class="focus-card-body">
+                            <h3>Ресурсы</h3>
+                            <p>Типы Resource хранят данные, кривые, материалы и скрипты, позволяя переиспользовать их между сценами.</p>
+                            <a href="#" class="focus-btn">Подробнее</a>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="beam-cards-row">
+                    <article class="beam-card" style="--beam-color: #38bdf8; --card-num: '01';">
+                        <div class="beam-card-inner">
+                            <h3>Адаптивность</h3>
+                            <p>Интерфейс корректно масштабируется от мобильных экранов 320px до широких мониторов 2560px без поломки сетки.</p>
+                            <a href="#" class="beam-btn">Подробнее</a>
+                        </div>
+                    </article>
+
+                    <article class="beam-card" style="--beam-color: #3b82f6; --card-num: '02';">
+                        <div class="beam-card-inner">
+                            <h3>Переменные CSS</h3>
+                            <p>Кастомные свойства и функция var() позволяют централизованно управлять цветами, размерами и анимациями.</p>
+                            <a href="#" class="beam-btn">Подробнее</a>
+                        </div>
+                    </article>
+
+                    <article class="beam-card" style="--beam-color: #60a5fa; --card-num: '03';">
+                        <div class="beam-card-inner">
+                            <h3>Анимации</h3>
+                            <p>Ключевые кадры @keyframes, фильтры и трансформации добавляют отклик при наведении без тяжёлого кода.</p>
+                            <a href="#" class="beam-btn">Подробнее</a>
+                        </div>
+                    </article>
                 </div>
             </section>
 
@@ -110,6 +215,20 @@
     <!-- Подвал документации -->
     <footer class="doc-footer">
         <p>Разработка HTML/CSS/JS</p>
+
+        <div class="social-buttons">
+            <a href="#" class="social-btn social-yt" aria-label="YouTube" style="--social-grad: linear-gradient(180deg, #ff4d4d 0%, #c9182b 100%);">
+                <span class="social-icon" aria-hidden="true">▶</span>
+            </a>
+
+            <a href="#" class="social-btn social-in" aria-label="LinkedIn" style="--social-grad: linear-gradient(180deg, #ffb347 0%, #ff2a85 100%);">
+                <span class="social-icon" aria-hidden="true">in</span>
+            </a>
+
+            <a href="#" class="social-btn social-tg" aria-label="Telegram" style="--social-grad: linear-gradient(180deg, #38bdf8 0%, #0284c7 100%);">
+                <span class="social-icon" aria-hidden="true">✈</span>
+            </a>
+        </div>
     </footer>
 
     <!-- Минимальный JS для переключения вкладок -->

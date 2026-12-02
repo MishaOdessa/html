@@ -5,6 +5,37 @@
     padding: 0;
 }
 
+:root {
+    --glass-bg: rgba(255, 255, 255, 0.08);
+    --glass-border: rgba(255, 255, 255, 0.16);
+    --glass-blur: blur(0.65rem);
+    --card-radius: 0.75rem;
+    --card-gap: clamp(1.5rem, 3vw, 3rem);
+    --text-light: #f8fafc;
+    --text-muted: #e2e8f0;
+
+    --social-size: clamp(2.75rem, 4vw, 3.5rem);
+    --social-bg: #1e242b;
+    --social-color: #f8fafc;
+    --social-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+    --square-base: clamp(2.2rem, 5vw, 4.5rem);
+    --square-offset-x: calc(var(--square-base) * 1.4);
+    --square-offset-y: calc(var(--square-base) * 0.9);
+    --auth-glass-bg: rgba(255, 255, 255, 0.07);
+    --auth-glass-border: rgba(255, 255, 255, 0.14);
+    --auth-accent: #f59e0b;
+
+    --focus-gap: clamp(1.25rem, 3vw, 2.5rem);
+    --focus-transition: 0.35s ease;
+    --focus-blur: blur(0.25rem);
+    --focus-dim: brightness(0.72) saturate(0.75);
+
+    --beam-gap: clamp(1.25rem, 3vw, 2.5rem);
+    --beam-speed: 2.4s;
+    --beam-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
 html, body {
     height: 100%;
 }
@@ -244,4 +275,596 @@ body.sidebar-open .sidebar-toggle {
     text-align: center;
     padding: 15px;
     font-size: 0.85rem;
+}
+
+/* Ряд из трёх адаптивных карточек */
+.glass-cards-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: calc(var(--card-gap) + 1rem);
+    margin-top: 2.5rem;
+    padding: 1.5rem 0.5rem;
+}
+
+.glass-card {
+    position: relative;
+    width: min(100%, 19rem);
+    min-height: 18rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1;
+}
+
+/* Наклонный градиентный элемент сзади */
+.glass-card::before {
+    content: "";
+    position: absolute;
+    top: -1.5rem;
+    left: 22%;
+    width: 52%;
+    height: calc(100% + 3rem);
+    background: linear-gradient(160deg, var(--grad-1), var(--grad-2));
+    border-radius: var(--card-radius);
+    transform: skewX(-14deg);
+    box-shadow: 0 0 2.2rem var(--glow-color);
+    transition: transform 0.45s ease, box-shadow 0.45s ease;
+    z-index: 0;
+}
+
+/* Меньшие квадраты, перемещающиеся при наведении */
+.glass-card::after {
+    content: "";
+    position: absolute;
+    top: -1rem;
+    right: 12%;
+    width: 3.5rem;
+    height: 3.5rem;
+    background: rgba(255, 255, 255, 0.14);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    border: 1px solid var(--glass-border);
+    border-radius: 0.5rem;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 2;
+}
+
+/* Стеклянный блок с текстом поверх градиента */
+.glass-card-body {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    padding: 1.5rem;
+    background: var(--glass-bg);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--card-radius);
+    box-shadow: 0 0.75rem 2rem rgba(0, 0, 0, 0.35);
+    transition: transform 0.4s ease;
+}
+
+.glass-card-body h3 {
+    color: var(--text-light);
+    font-size: clamp(1.1rem, 1.4vw, 1.35rem);
+    margin-bottom: 0.6rem;
+}
+
+.glass-card-body p {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    line-height: 1.45;
+    margin-bottom: 1rem;
+}
+
+.glass-btn {
+    display: inline-block;
+    padding: 0.45rem 0.9rem;
+    background: #ffffff;
+    color: #111827;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: 0.35rem;
+    transition: transform 0.2s ease;
+}
+
+.glass-btn:hover {
+    transform: translateY(-0.1rem);
+}
+
+/* Покадровая анимация перемещения квадрата */
+@keyframes floatSquare {
+    0% {
+        transform: translate(0, 0) scale(0.95);
+    }
+    50% {
+        transform: translate(calc(var(--card-gap) * -0.4), 1.2rem) scale(1.05);
+    }
+    100% {
+        transform: translate(0.6rem, 2.2rem) scale(1);
+    }
+}
+
+/* Включаем анимацию при наведении на карточку */
+.glass-card:hover::after {
+    opacity: 1;
+    animation: floatSquare 1.8s ease-in-out infinite alternate;
+}
+
+.glass-card:hover::before {
+    transform: skewX(-8deg) scale(1.03);
+}
+
+.glass-card:hover .glass-card-body {
+    transform: translateY(-0.25rem);
+}
+
+
+/* Контейнер кнопок соцсетей */
+.social-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: clamp(1rem, 4vw, 3rem);
+    margin-top: 0.75rem;
+}
+
+.social-btn {
+    position: relative;
+    width: var(--social-size);
+    height: var(--social-size);
+    border-radius: 50%;
+    background-color: var(--social-bg);
+    color: var(--social-color);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    overflow: hidden;
+    cursor: pointer;
+    box-shadow: 0 0.25rem 0.75rem rgba(0, 0, 0, 0.35);
+    transition: transform 0.3s var(--social-ease), box-shadow 0.3s var(--social-ease);
+}
+
+/* Градиентный слой, который наполняется сверху вниз */
+.social-btn::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--social-grad);
+    transform: translateY(-100%);
+    transition: transform 0.45s var(--social-ease);
+    z-index: 0;
+}
+
+.social-icon {
+    position: relative;
+    z-index: 1;
+    font-size: calc(var(--social-size) * 0.36);
+    font-weight: 700;
+    line-height: 1;
+}
+
+.social-btn:hover {
+    cursor: pointer;
+    transform: translateY(-0.15rem);
+    box-shadow: 0 0.5rem 1.25rem rgba(0, 0, 0, 0.45);
+}
+
+.social-btn:hover::before {
+    transform: translateY(0);
+}
+
+
+/* Контейнер формы с анимированными квадратами */
+.auth-stage {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: clamp(26rem, 65vh, 42rem);
+    padding: clamp(1.5rem, 4vw, 3rem) 1rem;
+    margin-top: 2rem;
+    border-radius: 1rem;
+    background-color: #1c2026;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+/* Первый набор квадратов через ::before */
+.auth-stage::before {
+    content: "";
+    position: absolute;
+    top: 12%;
+    left: 16%;
+    width: var(--square-base);
+    height: var(--square-base);
+    border-radius: 0.6rem;
+    background: rgba(255, 255, 255, 0.08);
+    box-shadow:
+        calc(var(--square-offset-x) * 3.2) calc(var(--square-offset-y) * 0.4) 0 calc(var(--square-base) * 0.25) rgba(255, 255, 255, 0.06),
+        calc(var(--square-offset-x) * 2.6) calc(var(--square-offset-y) * 3.4) 0 calc(var(--square-base) * -0.1) rgba(255, 255, 255, 0.07);
+    backdrop-filter: blur(0.35rem);
+    -webkit-backdrop-filter: blur(0.35rem);
+    animation: driftSquaresPrimary 9s ease-in-out infinite alternate;
+    z-index: 0;
+    pointer-events: none;
+}
+
+/* Второй квадрат/слой через ::after */
+.auth-stage::after {
+    content: "";
+    position: absolute;
+    bottom: 10%;
+    left: 38%;
+    width: calc(var(--square-base) * 0.75);
+    height: calc(var(--square-base) * 0.75);
+    border-radius: 0.5rem;
+    background: rgba(255, 255, 255, 0.07);
+    box-shadow:
+        calc(var(--square-offset-x) * -1.4) calc(var(--square-offset-y) * -3.6) 0 calc(var(--square-base) * 0.15) rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(0.3rem);
+    -webkit-backdrop-filter: blur(0.3rem);
+    animation: driftSquaresSecondary 11s ease-in-out infinite alternate;
+    z-index: 0;
+    pointer-events: none;
+}
+
+/* Стеклянная карточка формы */
+.glass-auth-card {
+    position: relative;
+    z-index: 1;
+    width: min(100%, 24rem);
+    padding: clamp(1.5rem, 4vw, 2.5rem);
+    border-radius: 1rem;
+    background: var(--auth-glass-bg);
+    backdrop-filter: blur(0.85rem);
+    -webkit-backdrop-filter: blur(0.85rem);
+    border: 1px solid var(--auth-glass-border);
+    box-shadow: 0 1rem 2.5rem rgba(0, 0, 0, 0.45);
+    color: #f8fafc;
+}
+
+.glass-auth-card h2 {
+    display: inline-block;
+    font-size: clamp(1.25rem, 2vw, 1.5rem);
+    margin-bottom: 1.5rem;
+    padding-bottom: 0.4rem;
+    color: #ffffff;
+    border-bottom: 2px solid #ffffff;
+}
+
+.auth-field {
+    margin-bottom: 1rem;
+}
+
+.auth-field input {
+    width: 100%;
+    padding: 0.8rem 1rem;
+    border: none;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.14);
+    color: #ffffff;
+    font-size: 0.95rem;
+    outline: none;
+    transition: background 0.25s ease, box-shadow 0.25s ease;
+}
+
+.auth-field input::placeholder {
+    color: rgba(255, 255, 255, 0.55);
+}
+
+.auth-field input:focus {
+    background: rgba(255, 255, 255, 0.2);
+    box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.55);
+}
+
+.auth-submit {
+    margin-top: 0.4rem;
+    padding: 0.55rem 1.4rem;
+    border: none;
+    border-radius: 0.55rem;
+    background: #ffffff;
+    color: #111827;
+    font-size: 0.9rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.auth-submit:hover {
+    transform: translateY(-0.1rem);
+    background: #f1f5f9;
+}
+
+.auth-links {
+    margin-top: 1.25rem;
+    font-size: 0.85rem;
+    line-height: 1.5;
+    color: #cbd5e1;
+}
+
+.auth-links a {
+    color: var(--auth-accent);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.auth-links a:hover {
+    text-decoration: underline;
+}
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+/* Покадровая анимация перемещения с использованием transform и calc() */
+@keyframes driftSquaresPrimary {
+    0% {
+        transform: translate(0, 0) rotate(0deg);
+    }
+    33% {
+        transform: translate(calc(var(--square-offset-x) * 0.6), calc(var(--square-offset-y) * -0.5)) rotate(4deg);
+    }
+    66% {
+        transform: translate(calc(var(--square-offset-x) * -0.4), calc(var(--square-offset-y) * 0.7)) rotate(-3deg);
+    }
+    100% {
+        transform: translate(calc(var(--square-offset-x) * 0.5), calc(var(--square-offset-y) * 0.4)) rotate(2deg);
+    }
+}
+
+@keyframes driftSquaresSecondary {
+    0% {
+        transform: translate(0, 0) rotate(0deg);
+    }
+    50% {
+        transform: translate(calc(var(--square-offset-x) * -0.7), calc(var(--square-offset-y) * -0.6)) rotate(-5deg);
+    }
+    100% {
+        transform: translate(calc(var(--square-offset-x) * 0.6), calc(var(--square-offset-y) * -0.3)) rotate(4deg);
+    }
+}
+
+
+/* Ряд карточек на Flexbox */
+.focus-cards-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: stretch;
+    gap: var(--focus-gap);
+    margin-top: 2.5rem;
+    padding: clamp(1.25rem, 3vw, 2.5rem);
+    border-radius: 1rem;
+    background: linear-gradient(110deg, #f59e0b 0%, #ec4899 52%, #9333ea 100%);
+}
+
+.focus-card {
+    flex: 1 1 min(100%, 16rem);
+    max-width: 19rem;
+    background-color: #ffffff;
+    border-radius: 0.9rem;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 0.75rem 1.75rem rgba(15, 23, 42, 0.25);
+    transition: transform var(--focus-transition), filter var(--focus-transition), box-shadow var(--focus-transition);
+}
+
+.focus-card-top {
+    background: var(--accent-grad);
+    color: #ffffff;
+    font-size: clamp(1.6rem, 2.5vw, 2.2rem);
+    font-weight: 800;
+    text-align: center;
+    padding: 1.5rem 1rem 2.25rem;
+    border-bottom-left-radius: 50% 1.4rem;
+    border-bottom-right-radius: 50% 1.4rem;
+}
+
+.focus-card-body {
+    flex: 1;
+    padding: 1.4rem 1.25rem 1.6rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.focus-card-body h3 {
+    color: #1e293b;
+    font-size: 1.1rem;
+    margin-bottom: 0.6rem;
+}
+
+.focus-card-body p {
+    color: #475569;
+    font-size: 0.88rem;
+    line-height: 1.45;
+    margin-bottom: 1.25rem;
+}
+
+.focus-btn {
+    margin-top: auto;
+    padding: 0.45rem 1.1rem;
+    border-radius: 999px;
+    background: var(--accent-solid);
+    color: #ffffff;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.focus-btn:hover {
+    opacity: 0.9;
+    transform: translateY(-0.1rem);
+}
+
+/* Когда курсор над рядом — приглушаем и размываем все карточки */
+.focus-cards-row:hover .focus-card {
+    filter: var(--focus-blur) var(--focus-dim);
+    transform: scale(0.97);
+}
+
+/* А ту карточку, на которую навели напрямую — возвращаем в фокус и приподнимаем */
+.focus-cards-row .focus-card:hover {
+    filter: none;
+    transform: translateY(-0.5rem) scale(1.03);
+    box-shadow: 0 1.25rem 2.5rem rgba(15, 23, 42, 0.38);
+    z-index: 2;
+}
+
+/* Ряд карточек с бегущими лучами по контуру */
+.beam-cards-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: stretch;
+    gap: var(--beam-gap);
+    margin-top: 2.5rem;
+    padding: clamp(1.5rem, 3vw, 2.5rem) clamp(1rem, 2.5vw, 2rem);
+    border-radius: 1rem;
+    background-color: #191d24;
+}
+
+.beam-card {
+    position: relative;
+    flex: 1 1 min(100%, 16.5rem);
+    max-width: 20rem;
+    min-height: 21rem;
+    padding: 0.18rem;
+    border-radius: 0.65rem;
+    background: linear-gradient(90deg, #241744 0%, #241744 50%, #120929 50%, #120929 100%);
+    overflow: hidden;
+    display: flex;
+    transition: transform 0.35s var(--beam-ease), filter 0.35s var(--beam-ease), box-shadow 0.35s var(--beam-ease);
+}
+
+/* Светящийся луч, движущийся по границе карточки при наведении */
+.beam-card::before {
+    content: "";
+    position: absolute;
+    inset: -60%;
+    background: conic-gradient(
+        from 0deg,
+        transparent 0deg 65deg,
+        var(--beam-color) 95deg 115deg,
+        transparent 145deg 245deg,
+        var(--beam-color) 275deg 295deg,
+        transparent 325deg 360deg
+    );
+    opacity: 0;
+    transition: opacity 0.35s ease;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.beam-card-inner {
+    position: relative;
+    z-index: 1;
+    flex: 1;
+    padding: clamp(1.5rem, 3vw, 2.2rem) clamp(1.1rem, 2.5vw, 1.5rem);
+    border-radius: 0.5rem;
+    background: linear-gradient(90deg, rgba(36, 23, 68, 0.96) 0%, rgba(36, 23, 68, 0.96) 50%, rgba(18, 9, 41, 0.98) 50%, rgba(18, 9, 41, 0.98) 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    overflow: hidden;
+}
+
+/* Фоновый крупный номер карточки */
+.beam-card-inner::after {
+    content: var(--card-num);
+    position: absolute;
+    top: 1.4rem;
+    right: 1rem;
+    font-size: clamp(2.5rem, 4vw, 3.6rem);
+    font-weight: 800;
+    line-height: 1;
+    color: rgba(56, 189, 248, 0.08);
+    pointer-events: none;
+    transition: color 0.35s ease;
+}
+
+.beam-card-inner h3 {
+    position: relative;
+    z-index: 1;
+    color: #f8fafc;
+    font-size: clamp(1.1rem, 1.5vw, 1.3rem);
+    margin-bottom: 1rem;
+}
+
+.beam-card-inner p {
+    position: relative;
+    z-index: 1;
+    color: #cbd5e1;
+    font-size: 0.88rem;
+    line-height: 1.5;
+    margin-bottom: 1.5rem;
+}
+
+.beam-btn {
+    position: relative;
+    z-index: 1;
+    padding: 0.5rem 1.15rem;
+    background: #ffffff;
+    color: #0f172a;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-radius: 0.25rem;
+    transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.beam-btn:hover {
+    transform: translateY(-0.1rem);
+    background: #e2e8f0;
+}
+
+@keyframes borderBeamFlow {
+    0% {
+        transform: rotate(0deg);
+    }
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+/* При наведении на ряд остальные карточки приглушаются */
+.beam-cards-row:hover .beam-card {
+    filter: brightness(0.55) saturate(0.75);
+    transform: scale(0.98);
+}
+
+/* Выбранная карточка становится ярче и запускает поток лучей по границе */
+.beam-cards-row .beam-card:hover {
+    filter: brightness(1.15) saturate(1.15);
+    transform: translateY(-0.35rem) scale(1.02);
+    box-shadow: 0 0 1.6rem rgba(59, 130, 246, 0.35);
+    z-index: 2;
+}
+
+.beam-cards-row .beam-card:hover::before {
+    opacity: 1;
+    animation: borderBeamFlow var(--beam-speed) linear infinite;
+}
+
+.beam-cards-row .beam-card:hover .beam-card-inner::after {
+    color: rgba(59, 130, 246, 0.45);
 }

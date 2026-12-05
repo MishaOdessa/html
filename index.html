@@ -17,6 +17,16 @@
       <a class="brand" href="#intro">Godot Engine <span>4</span></a>
       <span class="header-topic">Современные приложения для разработки</span>
       <a class="header-link" href="https://docs.godotengine.org/en/stable/">Документация <span aria-hidden="true">↗</span></a>
+      <details class="notifications" id="notices">
+        <summary id="notice-button" aria-label="Учебные уведомления">
+          <span class="bell-icon" aria-hidden="true"></span>
+          <span id="notice-count" class="notice-count" aria-label="Новых уведомлений">0</span>
+        </summary>
+        <div class="notice-panel">
+          <strong>Учебные уведомления</strong>
+          <p id="notice-status">Пока уведомлений нет.</p>
+        </div>
+      </details>
     </div>
   </header>
 
@@ -34,6 +44,8 @@
           <a class="nav-item" href="#demo"><span class="nav-num" aria-hidden="true">06</span>Демонстрация</a>
           <a class="nav-item" href="#tools"><span class="nav-num" aria-hidden="true">07</span>Инструменты разработки</a>
           <a class="nav-item" href="#feedback"><span class="nav-num" aria-hidden="true">08</span>Обратная связь</a>
+          <a class="nav-item" href="#account"><span class="nav-num" aria-hidden="true">09</span>Учебная панель</a>
+          <a class="nav-item" href="#planner"><span class="nav-num" aria-hidden="true">10</span>План разработки</a>
         </nav>
       </div>
     </aside>
@@ -53,34 +65,6 @@
           <a href="#features"><strong>Возможности движка</strong><span>От 2D-уровня до экспорта</span></a>
           <a href="#demo"><strong>Демонстрация</strong><span>Добавьте узел и отправьте сигнал</span></a>
         </div>
-
-        <!-- Практика 7.1: Три карточки glassmorphism с градиентом и @keyframes -->
-        <h3>Ключевые особенности платформы</h3>
-        <div class="glass-cards-row">
-          <article class="glass-card" style="--grad-1: #ff2a5f; --grad-2: #ff9900; --glow-color: rgba(255, 80, 40, 0.45);">
-            <div class="glass-card-body">
-              <h3>Узлы и сцены</h3>
-              <p>Дерево узлов SceneTree позволяет собирать сложные игровые объекты из переиспользуемых компонентов.</p>
-              <a href="#architecture" class="glass-btn">Подробнее</a>
-            </div>
-          </article>
-
-          <article class="glass-card" style="--grad-1: #e01e7a; --grad-2: #1d9bf0; --glow-color: rgba(120, 60, 220, 0.45);">
-            <div class="glass-card-body">
-              <h3>GDScript и C++</h3>
-              <p>Быстрое прототипирование на GDScript сочетается с высокой производительностью через C# и GDExtension.</p>
-              <a href="#languages" class="glass-btn">Подробнее</a>
-            </div>
-          </article>
-
-          <article class="glass-card" style="--grad-1: #00d2ff; --grad-2: #39ff14; --glow-color: rgba(0, 230, 140, 0.45);">
-            <div class="glass-card-body">
-              <h3>Экспорт в Web</h3>
-              <p>Сборка проектов под WebAssembly открывает доступ к интерактивным демо прямо в окне браузера.</p>
-              <a href="#demo" class="glass-btn">Подробнее</a>
-            </div>
-          </article>
-        </div>
       </section>
 
       <section id="architecture" class="tab-content" aria-labelledby="architecture-title">
@@ -93,38 +77,6 @@
           <div><dt>Signals</dt><dd>Сигналы сообщают о событиях. Монета сообщает, что её собрали, а подписанный интерфейс увеличивает счёт.</dd></div>
           <div><dt>Resources</dt><dd>Ресурсы хранят переиспользуемые данные, например текстуры и формы столкновений. <code>PackedScene</code> хранит данные, из которых создаются экземпляры сцены.</dd></div>
         </dl>
-
-        <!-- Практика 7.4: Три карточки на Flexbox с filter, transition и transform -->
-        <h3>Базовые механизмы взаимодействия</h3>
-        <div class="focus-cards-row">
-          <article class="focus-card" style="--accent-grad: linear-gradient(135deg, #f59e0b, #fbbf24); --accent-solid: #f59e0b;">
-            <div class="focus-card-top">01</div>
-            <div class="focus-card-body">
-              <h3>SceneTree</h3>
-              <p>Иерархия узлов позволяет структурировать логику, физику и интерфейс сцены без жёсткой связности.</p>
-              <a href="#demo" class="focus-btn">Подробнее</a>
-            </div>
-          </article>
-
-          <article class="focus-card" style="--accent-grad: linear-gradient(135deg, #db2777, #ec4899); --accent-solid: #db2777;">
-            <div class="focus-card-top">02</div>
-            <div class="focus-card-body">
-              <h3>Сигналы</h3>
-              <p>Механизм сигналов обеспечивает слабую связанность между узлами при событиях, таймерах и UI-действиях.</p>
-              <a href="#demo" class="focus-btn">Подробнее</a>
-            </div>
-          </article>
-
-          <article class="focus-card" style="--accent-grad: linear-gradient(135deg, #7c3aed, #a855f7); --accent-solid: #7c3aed;">
-            <div class="focus-card-top">03</div>
-            <div class="focus-card-body">
-              <h3>Ресурсы</h3>
-              <p>Типы Resource хранят данные, кривые, материалы и скрипты, позволяя переиспользовать их между сценами.</p>
-              <a href="#features" class="focus-btn">Подробнее</a>
-            </div>
-          </article>
-        </div>
-
         <h3>Сцена монеты</h3>
         <pre><code>Coin (Area2D)
 ├── Sprite2D
@@ -188,7 +140,7 @@
             <thead><tr><th scope="col">Движок</th><th scope="col">Лицензия или план</th><th scope="col">Условия</th></tr></thead>
             <tbody>
               <tr><th scope="row"><a href="https://godotengine.org/license/">Godot</a></th><td>MIT</td><td>Без роялти за движок. При распространении требуется уведомление об авторских правах и лицензии.</td></tr>
-              <tr><th scope="row"><a href="https://unity.com/products">Unity</a></th><td>Unity Personal и платные планы</td><td>Personal доступен при соблюдении финансового порога в 200 000 долларов США. Unity <a href="https://unity.com/products/pricing-updates">отменила Runtime Fee</a>.</td></tr>
+              <tr><th scope="row"><a href="https://unity.com/products">Unity</a></th><td>Unity Personal и платные планы</td><td>Personal доступен при соблюдении финансового порога в 200 000 долларов США. Unity <a href="https://unity.com/products/pricing-updates">отменила Runtime Fee</a>.</td></tr>
               <tr><th scope="row"><a href="https://www.unrealengine.com/license">Unreal Engine</a></th><td>EULA</td><td>Для игр стандартная ставка составляет 5% облагаемого дохода сверх первого 1 млн долларов США валового дохода за весь срок жизни продукта. Применяются исключения EULA.</td></tr>
             </tbody>
           </table>
@@ -276,6 +228,16 @@
           <button type="button" id="reset-scene" class="secondary">Сбросить сцену</button>
           <output id="scene-score" aria-label="Собрано монет">Собрано: 0</output>
         </div>
+        <div class="drawing">
+          <h3>Рисование курсором</h3>
+          <p id="draw-help">Включите режим рисования и проведите указателем или пальцем по полю.</p>
+          <div class="draw-pad" id="draw-pad" role="img" aria-label="Поле рисунка" aria-describedby="draw-help"></div>
+          <div class="actions">
+            <button type="button" class="secondary" id="draw-toggle" aria-pressed="false">Включить рисование</button>
+            <button type="button" class="secondary" id="draw-clear">Очистить рисунок</button>
+            <span class="form-status" id="draw-status" role="status"></span>
+          </div>
+        </div>
       </section>
 
       <section id="tools" class="tab-content" aria-labelledby="tools-title">
@@ -286,42 +248,13 @@
           <div><dt><a href="https://git-scm.com/">Git</a></dt><dd>Храните исходные сцены, скрипты, настройки проекта и материалы. Каталог <code>.godot/</code> с локальным кешем обычно добавляют в <code>.gitignore</code>.</dd></div>
           <div><dt><a href="https://code.visualstudio.com/"><img class="tool-icon" src="assets/images/vscode.png" width="22" height="22" alt="">Visual Studio Code</a></dt><dd>Можно настроить как внешний редактор. Для GDScript есть расширение Godot Tools, для C# пригодятся инструменты .NET.</dd></div>
         </dl>
-
-        <!-- Практика 7.5: Три карточки с бегущими лучами по контуру (::before, transition, transform) -->
-        <h3>Принципы построения справочника</h3>
-        <div class="beam-cards-row">
-          <article class="beam-card" style="--beam-color: #38bdf8; --card-num: '01';">
-            <div class="beam-card-inner">
-              <h3>Адаптивность</h3>
-              <p>Интерфейс корректно масштабируется от мобильных экранов 320px до широких мониторов 2560px без поломки сетки.</p>
-              <a href="#intro" class="beam-btn">Подробнее</a>
-            </div>
-          </article>
-
-          <article class="beam-card" style="--beam-color: #3b82f6; --card-num: '02';">
-            <div class="beam-card-inner">
-              <h3>Переменные CSS</h3>
-              <p>Кастомные свойства и функция var() позволяют централизованно управлять цветами, размерами и анимациями.</p>
-              <a href="#architecture" class="beam-btn">Подробнее</a>
-            </div>
-          </article>
-
-          <article class="beam-card" style="--beam-color: #60a5fa; --card-num: '03';">
-            <div class="beam-card-inner">
-              <h3>Анимации</h3>
-              <p>Ключевые кадры @keyframes, фильтры и трансформации добавляют отклик при наведении без тяжёлого кода.</p>
-              <a href="#demo" class="beam-btn">Подробнее</a>
-            </div>
-          </article>
-        </div>
-
         <p><a href="https://godotengine.org/showcase/">Игры на Godot в официальной галерее</a></p>
       </section>
 
       <section id="feedback" class="tab-content" aria-labelledby="feedback-title">
         <h2 id="feedback-title" class="section-title" tabindex="-1">Обратная связь</h2>
         <p class="lead" id="feedback-help">Задайте вопрос о сценах, скриптах или экспорте. Форма проверяет заполнение локально.</p>
-        <form class="feedback-grid" id="feedback-form" aria-describedby="feedback-help">
+        <form class="feedback-grid" id="feedback-form" novalidate aria-describedby="feedback-help">
           <label>Имя <input name="name" autocomplete="name" required></label>
           <label>Электронная почта <input type="email" name="email" autocomplete="email" required></label>
           <label class="form-wide">Тема обращения
@@ -334,41 +267,59 @@
             </select>
           </label>
           <label class="form-wide">Сообщение <textarea name="message" rows="5" required></textarea></label>
+          <fieldset class="captcha form-wide">
+            <legend>Учебная CAPTCHA</legend>
+            <div class="captcha-row">
+              <div>
+                <p id="captcha-instruction">Перепишите буквы с учётом регистра.</p>
+                <code class="captcha-challenge" id="captcha-challenge"></code>
+              </div>
+              <label>Ответ
+                <input name="captcha" id="captcha-answer" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="captcha-instruction captcha-challenge">
+              </label>
+            </div>
+            <div class="actions">
+              <button type="button" id="captcha-check" class="secondary">Проверить ответ</button>
+              <button type="button" id="captcha-refresh" class="secondary">Новое задание</button>
+            </div>
+            <p class="form-status" id="captcha-status" role="status"></p>
+          </fieldset>
           <div class="actions form-wide">
-            <button type="submit" id="feedback-submit">Проверить форму</button>
+            <button type="submit" id="feedback-submit" disabled>Проверить форму</button>
             <p class="form-status" id="feedback-status" role="status"></p>
           </div>
         </form>
+      </section>
+      <section id="account" class="tab-content" aria-labelledby="account-title">
+        <h2 id="account-title" class="section-title" tabindex="-1">Учебная панель</h2>
+        <p class="lead">Вход моделируется в браузере. Для проверки используйте логин «Админ» и пароль «Я главный».</p>
+        <div class="utility-panel">
+          <div class="actions">
+            <button type="button" id="login">Войти</button>
+            <button type="button" class="secondary" id="register">Регистрация</button>
+          </div>
+          <p id="account-status" class="form-status" role="status"></p>
+          <div class="account-links" id="active-account" hidden>
+            <h3>Рабочие разделы</h3>
+            <ul>
+              <li><a href="#planner">Оценить трудозатраты проекта</a></li>
+              <li><a href="#feedback">Проверить форму обратной связи</a></li>
+            </ul>
+            <button type="button" class="secondary" id="logout">Выйти</button>
+          </div>
+        </div>
+      </section>
 
-        <!-- Практика 7.3: Форма регистрации в стиле glassmorphism с анимированными квадратами (calc(), var(), transform) -->
-        <h3>Аккаунт разработчика</h3>
-        <div class="auth-stage">
-          <form class="glass-auth-card" id="auth-form">
-            <h2>Регистрация</h2>
-
-            <div class="auth-field">
-              <label for="auth-login" class="visually-hidden">Логин</label>
-              <input id="auth-login" name="login" type="text" placeholder="Логин" autocomplete="username" required>
-            </div>
-
-            <div class="auth-field">
-              <label for="auth-email" class="visually-hidden">Почта</label>
-              <input id="auth-email" name="email" type="email" placeholder="Почта" autocomplete="email" required>
-            </div>
-
-            <div class="auth-field">
-              <label for="auth-password" class="visually-hidden">Пароль</label>
-              <input id="auth-password" name="password" type="password" placeholder="Пароль" autocomplete="current-password" required>
-            </div>
-
-            <button type="submit" class="auth-submit">Войти</button>
-            <p class="form-status" id="auth-status" role="status"></p>
-
-            <div class="auth-links">
-              <p>Забыли пароль? <a href="#feedback">Перейти</a></p>
-              <p>Ещё нет аккаунта? <a href="#feedback">Зарегистрироваться</a></p>
-            </div>
-          </form>
+      <section id="planner" class="tab-content" aria-labelledby="planner-title">
+        <h2 id="planner-title" class="section-title" tabindex="-1">План разработки проекта</h2>
+        <p class="lead">Прикиньте, сколько времени займёт прототип Godot. Добавляйте часы на отдельные этапы, например на подготовку сцены и тестирование.</p>
+        <div class="utility-panel">
+          <h3>Ручная оценка</h3>
+          <div class="actions">
+            <button type="button" id="add-hours">Добавить часы</button>
+            <output id="effort-hours" aria-label="Ручная оценка">0 ч</output>
+          </div>
+          <p id="effort-status" class="form-status" role="status">Введите положительное число часов.</p>
         </div>
       </section>
     </main>
@@ -376,167 +327,14 @@
 
   <footer class="doc-footer">
     <div class="footer-inner">
-      <div>
-        <strong>Godot Engine</strong>
-        <p>Современные приложения<br>для разработки</p>
-        <!-- Практика 7.2: 3 кнопки соцсетей с градиентным заполнением сверху вниз и свойством cursor -->
-        <div class="social-buttons" aria-label="Социальные сети">
-          <a href="https://www.youtube.com/c/GodotEngineOfficial" class="social-btn social-yt" aria-label="YouTube" style="--social-grad: linear-gradient(180deg, #ff4d4d 0%, #c9182b 100%);">
-            <span class="social-icon" aria-hidden="true">▶</span>
-          </a>
-          <a href="https://www.linkedin.com" class="social-btn social-in" aria-label="LinkedIn" style="--social-grad: linear-gradient(180deg, #ffb347 0%, #ff2a85 100%);">
-            <span class="social-icon" aria-hidden="true">in</span>
-          </a>
-          <a href="https://t.me" class="social-btn social-tg" aria-label="Telegram" style="--social-grad: linear-gradient(180deg, #38bdf8 0%, #0284c7 100%);">
-            <span class="social-icon" aria-hidden="true">✈</span>
-          </a>
-        </div>
-      </div>
+      <div><strong>Godot Engine</strong><p>Современные приложения<br>для разработки</p></div>
       <div><strong>Навигация</strong><a href="#features">Возможности</a><a href="#demo">Демонстрация</a><a href="#feedback">Обратная связь</a></div>
       <div><strong>Проект Godot</strong><a href="https://docs.godotengine.org/en/stable/">Документация</a><a href="https://github.com/godotengine/godot">Исходный код</a></div>
       <div><strong>Источники</strong><a href="https://docs.godotengine.org/en/stable/getting_started/introduction/first_look_at_the_editor.html">Интерфейс редактора</a><a href="https://godotengine.org/license/">Лицензия Godot</a><a href="assets/images/SOURCES.md">Источники изображений</a></div>
     </div>
   </footer>
 
-  <script>
-    (() => {
-      const tabs = [...document.querySelectorAll('.tab-content')];
-      const links = [...document.querySelectorAll('.nav-item')];
-      const sidebar = document.querySelector('.sidebar');
-      const menuToggle = document.querySelector('.sidebar-toggle');
-      const overlay = document.querySelector('.sidebar-overlay');
-      const mobile = window.matchMedia('(max-width: 768px)');
-
-      function closeSidebar(restoreFocus = false) {
-        sidebar.classList.remove('open');
-        document.body.classList.remove('sidebar-open');
-        menuToggle.setAttribute('aria-expanded', 'false');
-        if (restoreFocus && mobile.matches) menuToggle.focus();
-      }
-
-      // Сохраняем переключение разделов и выдвижное меню.
-      function showTab(moveFocus = false) {
-        const target = tabs.find(tab => '#' + tab.id === location.hash) ||
-          (location.hash === '#content' && tabs.find(tab => !tab.hidden)) || tabs[0];
-        tabs.forEach(tab => { tab.hidden = tab !== target; });
-        links.forEach(link => {
-          if (link.hash === '#' + target.id) link.setAttribute('aria-current', 'page');
-          else link.removeAttribute('aria-current');
-        });
-        closeSidebar();
-        if (moveFocus) {
-          window.scrollTo(0, 0);
-          target.querySelector('h1, h2').focus({ preventScroll: true });
-        }
-      }
-
-      showTab();
-      document.documentElement.classList.remove('no-js');
-      window.addEventListener('hashchange', () => showTab(location.hash !== '#content'));
-      document.addEventListener('click', event => {
-        const link = event.target.closest('a[href^="#"]');
-        if (link && link.hash === location.hash && link.hash !== '#content') showTab(true);
-      });
-
-      menuToggle.addEventListener('click', () => {
-        if (sidebar.classList.contains('open')) {
-          closeSidebar(true);
-          return;
-        }
-        sidebar.classList.add('open');
-        document.body.classList.add('sidebar-open');
-        menuToggle.setAttribute('aria-expanded', 'true');
-        (sidebar.querySelector('[aria-current]') || links[0]).focus();
-      });
-      overlay.addEventListener('click', () => closeSidebar(true));
-      document.addEventListener('keydown', event => {
-        if (!sidebar.classList.contains('open')) return;
-        if (event.key === 'Escape') closeSidebar(true);
-        if (event.key === 'Tab') {
-          const currentIndex = links.indexOf(document.activeElement);
-          if (currentIndex === -1 ||
-              (!event.shiftKey && currentIndex === links.length - 1) ||
-              (event.shiftKey && currentIndex === 0)) {
-            event.preventDefault();
-            (event.shiftKey ? links.at(-1) : links[0]).focus();
-          }
-        }
-      });
-      mobile.addEventListener('change', () => closeSidebar());
-    })();
-
-    (() => {
-      const tree = document.querySelector('#scene-coins');
-      const preview = document.querySelector('#scene-preview');
-      const status = document.querySelector('#scene-status');
-      const score = document.querySelector('#scene-score');
-      const addButton = document.querySelector('#add-coin');
-      let nextId = 0;
-      let collected = 0;
-
-      // Счётчик реагирует на событие монеты, как подписчик на сигнал.
-      preview.addEventListener('coin-collected', event => {
-        collected += 1;
-        score.textContent = 'Собрано: ' + collected;
-        status.textContent = 'Coin' + event.detail + ' отправила сигнал collected.';
-      });
-
-      addButton.addEventListener('click', () => {
-        const id = ++nextId;
-        const node = document.createElement('li');
-        node.textContent = 'Coin' + id + ' (Area2D)';
-        tree.append(node);
-        tree.hidden = false;
-
-        const coin = document.createElement('button');
-        coin.type = 'button';
-        coin.className = 'coin';
-        coin.textContent = id;
-        coin.setAttribute('aria-label', 'Собрать монету ' + id);
-        coin.addEventListener('click', () => {
-          coin.dispatchEvent(new CustomEvent('coin-collected', { bubbles: true, detail: id }));
-          node.remove();
-          coin.remove();
-          tree.hidden = !tree.children.length;
-          addButton.disabled = false;
-          addButton.focus();
-        });
-        preview.append(coin);
-        addButton.disabled = preview.children.length >= 8;
-        status.textContent = addButton.disabled
-          ? 'До восьми монет одновременно. Соберите одну, чтобы добавить новую.'
-          : 'Добавлен узел Coin' + id + '.';
-      });
-
-      document.querySelector('#reset-scene').addEventListener('click', () => {
-        tree.replaceChildren();
-        tree.hidden = true;
-        preview.replaceChildren();
-        collected = 0;
-        nextId = 0;
-        addButton.disabled = false;
-        score.textContent = 'Собрано: 0';
-        status.textContent = 'Сцена сброшена.';
-      });
-    })();
-
-    const feedbackForm = document.querySelector('#feedback-form');
-    feedbackForm.addEventListener('submit', event => {
-      event.preventDefault();
-      const status = document.querySelector('#feedback-status');
-      if (!feedbackForm.elements.name.value.trim() || !feedbackForm.elements.message.value.trim()) {
-        status.textContent = 'Укажите имя и напишите сообщение.';
-        return;
-      }
-      status.textContent = 'Поля заполнены. Проверка выполнена в браузере.';
-    });
-
-    const authForm = document.querySelector('#auth-form');
-    authForm.addEventListener('submit', event => {
-      event.preventDefault();
-      const status = document.querySelector('#auth-status');
-      status.textContent = 'Данные авторизации проверены локально.';
-    });
-  </script>
+  <script src="site.js" defer></script>
+  <script src="practice.js" defer></script>
 </body>
 </html>

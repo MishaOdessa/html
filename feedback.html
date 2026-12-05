@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="style.css">
+  <title>Обратная связь — Godot Engine 4</title>
+  <link rel="icon" type="image/jpeg" href="assets/images/Adeptus_Godotius.jpg">
+</head>
+<body>
+  <a class="skip-link" href="#content">Перейти к содержимому</a>
+
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="brand" href="index.html">Godot Engine <span class="brand__version">4</span></a>
+      <span class="site-header__topic">Современные приложения для разработки</span>
+      <nav class="site-header__nav" aria-label="Дополнительные страницы">
+        <a class="site-header__link" href="planner.html">Планировщик</a>
+        <a class="site-header__link" href="https://docs.godotengine.org/en/stable/">Документация <span aria-hidden="true">↗</span></a>
+      </nav>
+
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Включить светлую тему" aria-pressed="false" title="Сменить тему">
+        <svg class="theme-toggle__icon theme-toggle__icon--sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+        </svg>
+        <svg class="theme-toggle__icon theme-toggle__icon--moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="doc-layout doc-layout--single">
+    <main class="content" id="content" tabindex="-1">
+      <p class="back-nav">
+        <a class="back-nav__link" href="index.html">← Назад</a>
+      </p>
+
+      <section id="feedback" class="doc-section" aria-labelledby="feedback-title">
+        <h1 id="feedback-title" class="doc-section__title" tabindex="-1">Обратная связь</h1>
+        <p class="doc-section__lead" id="feedback-help">Задайте вопрос о сценах, скриптах или экспорте. Сообщение отправляется через Web3Forms.</p>
+        <form class="feedback-form" id="feedback-form" novalidate aria-describedby="feedback-help">
+          <label>Имя <input name="name" autocomplete="name" required></label>
+          <label>Электронная почта <input type="email" name="email" autocomplete="email" required></label>
+          <label class="feedback-form__wide">Тема обращения
+            <select name="topic" required>
+              <option value="">Выберите тему</option>
+              <option value="Сцены и узлы">Сцены и узлы</option>
+              <option value="Языки и скрипты">Языки и скрипты</option>
+              <option value="Экспорт проекта">Экспорт проекта</option>
+              <option value="Материалы сайта">Материалы сайта</option>
+            </select>
+          </label>
+          <label class="feedback-form__wide">Сообщение <textarea name="message" rows="5" required></textarea></label>
+          <div class="actions feedback-form__wide">
+            <button class="btn" type="submit" id="feedback-submit">Отправить сообщение</button>
+            <p class="status-text" id="feedback-status" role="status"></p>
+          </div>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <div class="site-footer__col"><strong>Godot Engine</strong><p class="site-footer__desc">Современные приложения<br>для разработки</p></div>
+      <div class="site-footer__col"><strong>Навигация</strong><a class="site-footer__link" href="index.html#features">Возможности</a><a class="site-footer__link" href="index.html#demo">Демонстрация</a><a class="site-footer__link" href="feedback.html">Обратная связь</a></div>
+      <div class="site-footer__col"><strong>Проект Godot</strong><a class="site-footer__link" href="https://docs.godotengine.org/en/stable/">Документация</a><a class="site-footer__link" href="https://github.com/godotengine/godot">Исходный код</a></div>
+      <div class="site-footer__col"><strong>Источники</strong><a class="site-footer__link" href="https://docs.godotengine.org/en/stable/getting_started/introduction/first_look_at_the_editor.html">Интерфейс редактора</a><a class="site-footer__link" href="https://godotengine.org/license/">Лицензия Godot</a><a class="site-footer__link" href="assets/images/SOURCES.md">Источники изображений</a></div>
+    </div>
+  </footer>
+
+  <script type="module" src="js/feedback.js"></script>
+</body>
+</html>

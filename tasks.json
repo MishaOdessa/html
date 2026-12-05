@@ -1,0 +1,10 @@
+[
+  { "id": "prototype", "title": "Прототип главной механики", "hours": 4, "priority": "high" },
+  { "id": "controls", "title": "Управление персонажем (Input Map)", "hours": 6, "priority": "high" },
+  { "id": "level", "title": "Сборка игрового уровня", "hours": 8, "priority": "medium" },
+  { "id": "ui", "title": "Интерфейс на узлах Control", "hours": 5, "priority": "medium" },
+  { "id": "physics", "title": "Настройка физики и коллизий", "hours": 4, "priority": "medium" },
+  { "id": "animation", "title": "Анимация (AnimationPlayer)", "hours": 6, "priority": "low" },
+  { "id": "testing", "title": "Тестирование уровня", "hours": 3, "priority": "medium" },
+  { "id": "export", "title": "Экспорт и проверка сборки", "hours": 2, "priority": "high" }
+]

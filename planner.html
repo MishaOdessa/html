@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="style.css">
+  <title>План разработки — Godot Engine 4</title>
+  <link rel="icon" type="image/jpeg" href="assets/images/Adeptus_Godotius.jpg">
+</head>
+<body>
+  <a class="skip-link" href="#content">Перейти к содержимому</a>
+
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="brand" href="index.html">Godot Engine <span class="brand__version">4</span></a>
+      <span class="site-header__topic">Современные приложения для разработки</span>
+      <nav class="site-header__nav" aria-label="Дополнительные страницы">
+        <a class="site-header__link" href="feedback.html">Обратная связь</a>
+        <a class="site-header__link" href="https://docs.godotengine.org/en/stable/">Документация <span aria-hidden="true">↗</span></a>
+      </nav>
+
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Включить светлую тему" aria-pressed="false" title="Сменить тему">
+        <svg class="theme-toggle__icon theme-toggle__icon--sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+        </svg>
+        <svg class="theme-toggle__icon theme-toggle__icon--moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="doc-layout doc-layout--single">
+    <main class="content" id="content" tabindex="-1">
+      <p class="back-nav">
+        <a class="back-nav__link" href="index.html">← Назад</a>
+      </p>
+
+      <section id="planner" class="doc-section" aria-labelledby="planner-title">
+        <h1 id="planner-title" class="doc-section__title" tabindex="-1">План разработки проекта</h1>
+        <p class="doc-section__lead">Составьте список задач по проекту на Godot, задайте порядок, отмечайте выполнение и при необходимости указывайте часы.</p>
+
+        <div class="planner-summary" aria-label="Сводка по плану">
+          <div class="planner-summary__item">
+            <span class="planner-summary__label">Выполнено</span>
+            <output class="planner-summary__value" id="summary-done">0 из 0</output>
+          </div>
+          <div class="planner-summary__item">
+            <span class="planner-summary__label">Всего часов</span>
+            <output class="planner-summary__value" id="summary-total-hours">0 ч</output>
+          </div>
+          <div class="planner-summary__item">
+            <span class="planner-summary__label">Осталось</span>
+            <output class="planner-summary__value" id="summary-left-hours">0 ч</output>
+          </div>
+        </div>
+
+        <form class="panel task-form" id="task-form" novalidate>
+          <label class="task-form__title">
+            Название задачи
+            <input type="text" name="title" placeholder="Например: Настроить анимацию прыжка" required>
+          </label>
+          <label class="task-form__hours">
+            Часы (необяз.)
+            <input type="number" name="hours" min="0" step="0.5" placeholder="0">
+          </label>
+          <label class="task-form__priority">
+            Приоритет
+            <select name="priority">
+              <option value="high">Высокий</option>
+              <option value="medium" selected>Средний</option>
+              <option value="low">Низкий</option>
+            </select>
+          </label>
+          <div class="task-form__submit">
+            <button class="btn" type="submit">Добавить задачу</button>
+          </div>
+          <p class="status-text task-form__status" id="task-form-status" role="status"></p>
+        </form>
+
+        <div class="panel task-board">
+          <div class="task-board__bar">
+            <div class="actions" role="group" aria-label="Фильтр задач">
+              <label class="task-filter">
+                Показать:
+                <select class="task-filter__select" id="task-filter">
+                  <option value="all">Все</option>
+                  <option value="active">Активные</option>
+                  <option value="done">Выполненные</option>
+                </select>
+              </label>
+            </div>
+            <div class="actions">
+              <button type="button" class="btn btn--secondary btn--compact" id="clear-done" disabled>Удалить выполненные</button>
+              <button type="button" class="btn btn--secondary btn--compact" id="clear-all" disabled>Очистить всё</button>
+            </div>
+          </div>
+
+          <p id="planner-empty" class="status-text">Список пока пуст. Добавьте задачу через форму выше или выберите шаблон ниже.</p>
+          <ul id="planner-list" class="planner-list"></ul>
+        </div>
+
+        <div class="panel task-templates">
+          <h3>Быстрые шаблоны этапов Godot</h3>
+          <p class="status-text" id="templates-status">Нажмите на этап, чтобы добавить его в план.</p>
+          <div id="templates-list" class="template-chips"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <div class="site-footer__col"><strong>Godot Engine</strong><p class="site-footer__desc">Современные приложения<br>для разработки</p></div>
+      <div class="site-footer__col"><strong>Навигация</strong><a class="site-footer__link" href="index.html#features">Возможности</a><a class="site-footer__link" href="index.html#demo">Демонстрация</a><a class="site-footer__link" href="feedback.html">Обратная связь</a></div>
+      <div class="site-footer__col"><strong>Проект Godot</strong><a class="site-footer__link" href="https://docs.godotengine.org/en/stable/">Документация</a><a class="site-footer__link" href="https://github.com/godotengine/godot">Исходный код</a></div>
+      <div class="site-footer__col"><strong>Источники</strong><a class="site-footer__link" href="https://docs.godotengine.org/en/stable/getting_started/introduction/first_look_at_the_editor.html">Интерфейс редактора</a><a class="site-footer__link" href="https://godotengine.org/license/">Лицензия Godot</a><a class="site-footer__link" href="assets/images/SOURCES.md">Источники изображений</a></div>
+    </div>
+  </footer>
+
+  <script type="module" src="js/planner.js"></script>
+</body>
+</html>

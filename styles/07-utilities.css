@@ -1,0 +1,159 @@
+@media (min-width: 1001px) {
+  .feature-card--3d .feature-card__image {
+    height: 224px;
+  }
+
+  .feature-card--code .feature-card__image {
+    height: 208px;
+  }
+}
+
+@media (max-width: 1000px) {
+  :root {
+    --sidebar-width: 208px;
+  }
+
+  .site-footer__inner {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .feature-grid {
+    grid-template-areas:
+      "two two"
+      "three scenes"
+      "three code"
+      "physics animation"
+      "export export";
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto;
+  }
+}
+
+@media (max-width: 768px) {
+  .doc-layout {
+    grid-template-areas: "main";
+    grid-template-columns: minmax(0, 1fr);
+    border: 0;
+  }
+
+  .sidebar {
+    position: fixed;
+    inset: 0 auto 0 0;
+    z-index: 11;
+    width: min(280px, 85vw);
+    overflow: auto;
+    transform: translateX(-100%);
+    visibility: hidden;
+    transition: transform var(--speed), visibility var(--speed);
+    border-right: 1px solid var(--line);
+  }
+
+  .sidebar__inner {
+    position: static;
+    padding-top: 25px;
+  }
+
+  .sidebar.is-open {
+    transform: translateX(0);
+    visibility: visible;
+  }
+
+  .sidebar-toggle {
+    display: inline-flex;
+    gap: 6px;
+    align-items: center;
+    background: var(--field);
+    color: var(--text);
+    border: 1px solid var(--line);
+    padding-inline: 8px;
+    font-size: .88rem;
+  }
+
+  .is-sidebar-open {
+    overflow: hidden;
+  }
+
+  .is-sidebar-open .sidebar-overlay {
+    position: fixed;
+    z-index: 10;
+    inset: 0;
+    display: block;
+    background: #121517b3;
+  }
+
+  .site-header__inner {
+    min-height: 57px;
+    flex-wrap: wrap;
+    gap: 9px;
+  }
+
+  .site-header__topic,
+  .site-header__nav {
+    display: none;
+  }
+
+  .theme-toggle {
+    margin-inline-start: auto;
+  }
+
+  .site-footer__inner {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .no-js .doc-layout {
+    grid-template-areas: "nav" "main";
+  }
+
+  .no-js .sidebar {
+    position: static;
+    width: auto;
+    transform: none;
+    visibility: visible;
+  }
+
+  .no-js .sidebar-toggle {
+    display: none;
+  }
+
+  .task-form,
+  .planner-summary {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .planner-item {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .planner-item__actions {
+    grid-column: 1 / -1;
+    justify-content: flex-end;
+  }
+}
+
+@media (max-width: 712px) {
+  .feedback-form {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 520px) {
+  .feature-grid {
+    grid-template-areas: "two" "three" "scenes" "code" "physics" "animation" "export";
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .intro-links,
+  .reference-list__row,
+  .demo-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+
+  .editor-figure__caption {
+    font-size: .79rem;
+  }
+}
+
+.no-js .doc-section + .doc-section {
+  margin-top: 40px;
+}

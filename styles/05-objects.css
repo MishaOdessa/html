@@ -1,0 +1,119 @@
+.site-header {
+  grid-area: header;
+  border-bottom: 1px solid var(--line);
+  background: var(--header-bg);
+}
+
+.site-header__inner {
+  width: min(100%, var(--page-width));
+  min-height: 65px;
+  margin-inline: auto;
+  padding: 10px var(--padding);
+  display: flex;
+  align-items: center;
+  gap: var(--gap);
+}
+
+.doc-layout {
+  grid-area: doc;
+  display: grid;
+  grid-template-areas: "nav main";
+  grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  gap: 1px;
+  width: min(100%, var(--page-width));
+  min-width: 0;
+  margin-inline: auto;
+  background: var(--line);
+  border-inline: 1px solid var(--line);
+}
+
+.doc-layout--single {
+  grid-template-areas: "main";
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.site-footer {
+  grid-area: footer;
+  background: var(--footer-bg);
+  border-top: 1px solid var(--line);
+}
+
+.site-footer__inner {
+  width: min(100%, var(--page-width));
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) repeat(3, minmax(0, 1fr));
+  gap: var(--gap);
+  padding: 24px var(--padding);
+}
+
+.site-footer__col {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: 3px;
+  font-size: .9rem;
+}
+
+.site-footer__desc {
+  color: var(--muted);
+}
+
+.site-footer__link {
+  position: relative;
+  padding-inline: 11px 14px;
+  text-decoration: none;
+  transition: transform var(--speed), color var(--speed);
+}
+
+.site-footer__link::before,
+.site-footer__link::after {
+  position: absolute;
+  transition: opacity var(--speed), transform var(--speed);
+}
+
+.site-footer__link::before {
+  content: "";
+  left: 0;
+  top: .7em;
+  width: 5px;
+  height: 2px;
+  background: var(--accent);
+}
+
+.site-footer__link::after {
+  content: "›";
+  right: 0;
+  opacity: 0;
+  transform: translateX(-3px);
+}
+
+.site-footer__link:hover,
+.site-footer__link:focus-visible {
+  transform: translateX(3px);
+}
+
+.site-footer__link:hover::after,
+.site-footer__link:focus-visible::after {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.table-wrap {
+  min-width: 0;
+  overflow-x: auto;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 12px;
+}
+
+.actions__output {
+  color: var(--link);
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}

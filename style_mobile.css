@@ -1,870 +1,890 @@
-/* Сброс базовых отступов */
-* {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-}
-
 :root {
-    --glass-bg: rgba(255, 255, 255, 0.08);
-    --glass-border: rgba(255, 255, 255, 0.16);
-    --glass-blur: blur(0.65rem);
-    --card-radius: 0.75rem;
-    --card-gap: clamp(1.5rem, 3vw, 3rem);
-    --text-light: #f8fafc;
-    --text-muted: #e2e8f0;
+  color-scheme: dark;
+  --bg: #25282b;
+  --surface: #2e3236;
+  --sidebar: #333639;
+  --field: #252a30;
+  --text: #e2e5e9;
+  --muted: #b7c0ca;
+  --accent: #478cbf;
+  --link: #9bd1f7;
+  --line: #48515a;
+  --danger: #ffb8ad;
+  --success: #a9dec0;
+  --radius: 5px;
+  --gap: 16px;
+  --padding: clamp(16px, 3.2vw, 48px);
+  --page-width: 1440px;
+  --sidebar-width: 246px;
+  --speed: 150ms;
+  --mono: ui-monospace, SFMono-Regular, Consolas, monospace;
 
-    --social-size: clamp(2.75rem, 4vw, 3.5rem);
-    --social-bg: #1e242b;
-    --social-color: #f8fafc;
-    --social-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  /* Переменные для Практики 7 */
+  --glass-bg: rgba(255, 255, 255, 0.08);
+  --glass-border: rgba(255, 255, 255, 0.16);
+  --glass-blur: blur(0.65rem);
+  --card-radius: 0.75rem;
+  --card-gap: clamp(1.5rem, 3vw, 2.5rem);
 
-    --square-base: clamp(2.2rem, 5vw, 4.5rem);
-    --square-offset-x: calc(var(--square-base) * 1.4);
-    --square-offset-y: calc(var(--square-base) * 0.9);
-    --auth-glass-bg: rgba(255, 255, 255, 0.07);
-    --auth-glass-border: rgba(255, 255, 255, 0.14);
-    --auth-accent: #f59e0b;
+  --social-size: 2.5rem;
+  --social-bg: var(--field);
+  --social-color: var(--text);
+  --social-ease: cubic-bezier(0.22, 1, 0.36, 1);
 
-    --focus-gap: clamp(1.25rem, 3vw, 2.5rem);
-    --focus-transition: 0.35s ease;
-    --focus-blur: blur(0.25rem);
-    --focus-dim: brightness(0.72) saturate(0.75);
+  --square-base: clamp(2.2rem, 5vw, 4.5rem);
+  --square-offset-x: calc(var(--square-base) * 1.4);
+  --square-offset-y: calc(var(--square-base) * 0.9);
+  --auth-glass-bg: rgba(255, 255, 255, 0.07);
+  --auth-glass-border: rgba(255, 255, 255, 0.14);
+  --auth-accent: #f59e0b;
 
-    --beam-gap: clamp(1.25rem, 3vw, 2.5rem);
-    --beam-speed: 2.4s;
-    --beam-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --focus-gap: clamp(1rem, 2.2vw, 1.5rem);
+  --focus-transition: 0.35s ease;
+  --focus-blur: blur(0.25rem);
+  --focus-dim: brightness(0.72) saturate(0.75);
+
+  --beam-gap: clamp(1rem, 2.2vw, 1.5rem);
+  --beam-speed: 2.4s;
+  --beam-ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-html, body {
-    height: 100%;
-}
-
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { min-width: 320px; }
 body {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    color: #DFDFDF;
-    background-color: #25282B;
-    display: flex;
-    flex-direction: column;
-    min-height: 100vh;
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  grid-template-areas: "header" "doc" "footer";
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto 1fr auto;
+  background: var(--bg);
+  color: var(--text);
+  font: 16px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+h1, h2, h3, p, figure, dl, pre { margin: 0; }
+h1, h2, h3 { line-height: 1.22; }
+h1 { font-size: clamp(2.15rem, 5vw, 3.5rem); letter-spacing: -.035em; }
+.section-title { font-size: clamp(1.7rem, 3.6vw, 2.45rem); letter-spacing: -.025em; }
+h3 { font-size: 1.16rem; }
+a { color: var(--link); text-underline-offset: .2em; }
+a:hover { color: var(--text); }
+:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
+.skip-link { position: absolute; z-index: 20; left: 12px; top: 10px; padding: 8px; background: var(--bg); transform: translateY(-150%); }
+.skip-link:focus { transform: none; }
+button, input, select, textarea { font: inherit; }
+button {
+  background: #32688f;
+  color: #fff;
+  border: 1px solid var(--accent);
+  border-radius: var(--radius);
+  padding: 8px 13px;
+  min-height: 42px;
+  cursor: pointer;
+  transition: background var(--speed), border-color var(--speed), transform var(--speed);
+}
+button:hover { background: #3a749d; }
+button:active { transform: translateY(1px); }
+button:disabled { background: var(--sidebar); color: var(--muted); border-color: var(--line); cursor: default; }
+button.secondary { background: var(--field); border-color: var(--line); }
+button.secondary:not(:disabled):hover { background: var(--sidebar); border-color: var(--accent); }
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
 }
 
-/* Шапка */
-.doc-header {
-    background-color: #3f526b; 
-    color: #ffffff;
-    padding: 15px 30px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+.main-header { grid-area: header; border-bottom: 1px solid var(--line); background: #21262b; }
+.header-inner {
+  width: min(100%, var(--page-width));
+  min-height: 65px;
+  margin-inline: auto;
+  padding: 10px var(--padding);
+  display: flex;
+  align-items: center;
+  gap: var(--gap);
 }
+.brand { font-weight: 750; font-size: 1.18rem; color: var(--text); text-decoration: none; white-space: nowrap; }
+.brand span { color: var(--link); font-family: var(--mono); font-size: .82em; margin-left: .18em; }
+.header-topic { padding-left: var(--gap); border-left: 1px solid var(--line); color: var(--muted); font-size: .9rem; }
+.header-link { margin-inline-start: auto; font-size: .92rem; white-space: nowrap; text-decoration: none; }
+.header-link:hover { text-decoration: underline; }
 
-.logo-badge {
-    background: #478cbf;
-    padding: 3px 8px;
-    border-radius: 4px;
-    font-size: 0.8rem;
-    font-weight: bold;
-    margin-right: 10px;
-}
-
-.doc-title {
-    display: inline;
-    font-size: 1.2rem;
-}
-
-/* Двухколоночный макет */
+/* Практика 8.1. Основные области размещаются на сетке. */
 .doc-container {
-    display: flex;
-    flex: 1;
-    flex-direction: column; /* На мобилках всё в колонку */
+  grid-area: doc;
+  display: grid;
+  grid-template-areas: "nav main";
+  grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  gap: 1px;
+  width: min(100%, var(--page-width));
+  min-width: 0;
+  margin-inline: auto;
+  background: var(--line);
+  border-inline: 1px solid var(--line);
 }
-
-/* ЛЕВАЯ ПАНЕЛЬ (Сайдбар) */
-.sidebar {
-    position: fixed;
-    top: 0;
-    bottom: 0;
-    left: 0;
-    z-index: 101;
-    width: 280px;
-    overflow-y: auto;
-    background-color: #333639;
-    color: #d1d5db;
-    padding: 20px 0;
-    flex-shrink: 0;
-    transform: translateX(-100%);
-    transition: transform 0.3s ease;
-}
-
-/* Узкая плашка, видимая на телефоне */
-.sidebar-toggle {
-    display: flex;
-    position: fixed;
-    z-index: 103;
-    left: 0;
-    top: 45%; /*позиция*/
-    width: 34px;
-    min-height: 82px;
-    padding: 10px 6px;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    border: 0;
-    border-radius: 0 10px 10px 0;
-    background: #478cbf;
-    color: #fff;
-    box-shadow: 2px 3px 12px rgba(0, 0, 0, 0.25);
-    cursor: pointer;
-    transition: left 0.3s ease;
-}
-
-.menu-icon {
-    font-size: 20px;
-    line-height: 1;
-}
-
-.toggle-label {
-    writing-mode: vertical-rl;
-    font-size: 11px;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-}
-
-.sidebar-overlay {
-    position: fixed;
-    inset: 0;
-    z-index: 100;
-    background: rgba(0, 0, 0, 0.45);
-    opacity: 0;
-    visibility: hidden;
-    transition: opacity 0.3s ease, visibility 0.3s ease;
-}
-
-.sidebar.open {
-    transform: translateX(0);
-}
-
-body.sidebar-open .sidebar-overlay {
-    opacity: 1;
-    visibility: visible;
-}
-
-body.sidebar-open .sidebar-toggle {
-    left: 280px;
-}
-
-.sidebar-title {
-    padding: 0 20px 10px 20px;
-    font-size: 0.85rem;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    color: #8f9ba8;
-    border-bottom: 1px solid #3e4a5b;
-    margin-bottom: 10px;
-}
-
-.sidebar-nav {
-    display: flex;
-    flex-direction: column;
-}
-
+.sidebar { grid-area: nav; min-width: 0; background: var(--sidebar); }
+.sidebar-inner { position: sticky; top: 0; padding: 31px 13px; }
+.sidebar-title { color: var(--muted); font-size: .78rem; letter-spacing: .07em; text-transform: uppercase; margin: 0 11px 13px; }
+.sidebar-nav { display: grid; gap: 3px; }
 .nav-item {
-    background: none;
-    border: none;
-    color: #c2c9d6;
-    padding: 12px 20px;
-    text-align: left;
-    font-size: 0.95rem;
-    cursor: pointer;
-    transition: background 0.2s, color 0.2s;
-    width: 100%;
+  display: grid;
+  grid-template-columns: 2ch minmax(0, 1fr);
+  align-items: baseline;
+  gap: 10px;
+  padding: 9px 10px;
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  color: var(--text);
+  text-decoration: none;
+  line-height: 1.3;
+  font-size: .92rem;
 }
+.nav-item:hover { background: var(--bg); }
+.nav-item[aria-current="page"] { background: #253b4b; border-color: #48718d; box-shadow: inset 3px 0 var(--accent); }
+.nav-num { color: var(--link); font: .78rem var(--mono); }
+.sidebar-toggle, .sidebar-overlay { display: none; }
+.content { grid-area: main; min-width: 0; padding: var(--padding); padding-bottom: max(var(--padding), 36px); background: var(--surface); }
+.tab-content { display: grid; gap: var(--gap); align-content: start; max-width: 1040px; }
+.no-js .tab-content + .tab-content { margin-top: 40px; }
+.tab-content > p { max-width: 75ch; }
+.tab-content > h3 { margin-top: 6px; }
+.tab-content .lead { font-size: clamp(1rem, 2vw, 1.18rem); color: var(--text); }
+.breadcrumb { color: var(--muted); font-size: .84rem; }
+.editor-figure { border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: var(--field); }
+.editor-figure img { display: block; width: 100%; height: auto; }
+.editor-figure figcaption { padding: 8px 12px; color: var(--muted); font-size: .84rem; }
+.intro-links { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); margin-top: 4px; }
+.intro-links a { display: grid; align-content: start; border-top: 1px solid var(--line); padding-block: 10px; text-decoration: none; }
+.intro-links a:hover { border-color: var(--accent); }
+.intro-links span { color: var(--muted); font-size: .88rem; }
+.reference-list { display: grid; }
+.reference-list > div { display: grid; grid-template-columns: minmax(7rem, 1fr) minmax(0, 3fr); gap: var(--gap); padding: 12px 0; border-top: 1px solid var(--line); }
+.reference-list dt { font-weight: 700; }
+.reference-list dd { margin: 0; }
+code { color: #b9d8ee; font-family: var(--mono); font-size: .92em; overflow-wrap: anywhere; }
+pre { overflow: auto; padding: 13px 15px; background: var(--field); border: 1px solid var(--line); border-radius: var(--radius); line-height: 1.5; }
+pre code { color: var(--text); overflow-wrap: normal; }
+.code-key { color: #9ec9fa; }
+.code-number, .code-string { color: #d3cb91; }
+.table-wrap { min-width: 0; overflow-x: auto; }
+table { width: 100%; min-width: 490px; border-collapse: collapse; }
+caption { text-align: left; font-weight: bold; margin-bottom: .45em; }
+th, td { padding: 10px 12px; border: 1px solid var(--line); text-align: left; vertical-align: top; }
+thead { background: var(--sidebar); }
 
-.nav-item:hover {
-    background-color: #3a4759;
-    color: #ffffff;
+/* Практика 8.2, вариант 1. Семь областей, объединение строк и колонок. */
+.feature-grid {
+  display: grid;
+  grid-template-areas: "two two three scenes" "code physics three animation" "code export export export";
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-rows: repeat(3, auto);
+  gap: 10px;
+  min-width: 0;
 }
-
-.nav-item.active {
-    background-color: #478cbf; /* Активная кнопка */
-    color: #ffffff;
-    font-weight: bold;
+.feature-2d { grid-area: two; }
+.feature-3d { grid-area: three; }
+.feature-scenes { grid-area: scenes; }
+.feature-code { grid-area: code; }
+.feature-physics { grid-area: physics; }
+.feature-animation { grid-area: animation; }
+.feature-export { grid-area: export; }
+.feature {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  gap: 9px;
+  padding: 13px;
+  background: var(--field);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  transition: transform var(--speed), border-color var(--speed);
 }
+.feature:hover, .feature:focus-within { transform: translateY(-2px); border-color: var(--accent); }
+.feature h3 { font-size: 1rem; overflow-wrap: anywhere; }
+.feature p { font-size: .9rem; color: var(--muted); }
+.feature > a { margin-top: auto; font-size: .87rem; }
+.feature-image { width: 100%; height: 97px; object-fit: cover; object-position: center; border: 1px solid var(--line); border-radius: var(--radius); }
+.feature-2d .feature-image { height: 138px; }
+.feature-3d .feature-image { height: 155px; }
+.feature-export .feature-image { max-width: 340px; }
 
-.nav-num {
-    opacity: 0.1;
-    margin-right: 5px;
+.demo-layout { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: var(--gap); }
+.demo-panel { min-width: 0; display: grid; align-content: start; gap: 10px; border: 1px solid var(--line); border-radius: var(--radius); padding: 14px; background: var(--field); }
+.scene-tree, .scene-tree ul { margin: 0; padding-left: 17px; }
+.scene-tree { padding-left: 0; font: .85rem/1.55 var(--mono); }
+.scene-tree li { list-style: none; overflow-wrap: anywhere; }
+.scene-tree ul li::before { content: "└ "; color: var(--link); }
+.scene-tree span { color: var(--muted); }
+.scene-preview { min-height: 70px; display: flex; flex-wrap: wrap; align-content: start; align-items: start; gap: 8px; }
+.scene-preview:empty::before { content: "В сцене пока нет монет"; color: var(--muted); font-size: .88rem; }
+.coin { min-width: 44px; padding: 5px 8px; background: #644f31; border-color: #a7894d; }
+.coin:hover { background: #775f3b; }
+.scene-status, .form-status { font-size: .9rem; color: var(--muted); }
+.actions { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 12px; }
+.actions output { color: var(--link); }
+
+/* Практика 8.3. Общая сетка формы и состояния наведения и фокуса. */
+.feedback-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap); max-width: 760px; }
+.form-wide { grid-column: 1 / -1; }
+label { min-width: 0; display: grid; gap: 5px; font-size: .92rem; font-weight: 600; }
+input, select, textarea {
+  width: 100%;
+  min-width: 0;
+  min-height: 42px;
+  padding: 8px 10px;
+  background: var(--field);
+  color: var(--text);
+  font-weight: 400;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  transition: border-color var(--speed), transform var(--speed);
 }
+textarea { resize: vertical; }
+input:hover, select:hover, textarea:hover { border-color: var(--muted); }
+input:focus, select:focus, textarea:focus { border-color: var(--link); transform: translateY(-1px); }
 
-/* ПРАВАЯ ПАНЕЛЬ (Контент) */
-.content-area {
-    width: 100%; /* Контент занимает всю ширину экрана! */
+/* ==========================================================================
+   ПРАКТИЧЕСКАЯ РАБОТА №7: ИНТЕГРИРОВАННЫЕ КОМПОНЕНТЫ
+   ========================================================================== */
 
-    flex: 1;
-    padding: 40px;
-    background-color: #2E3236;
-}
-
-/* Для ПК (когда экран становится шире, например, от 768px и выше) */
-@media (min-width: 768px) {
-    .doc-container {
-        flex-direction: row; /* Возвращаем двухколоночную схему */
-    }
-    
-    .sidebar-toggle {
-        visibility: hidden;
-    }
-
-    .sidebar {
-        position: static;
-        transform: none;
-        width: 280px; /* Фиксированная ширина сайдбара на ПК */
-    }
-}
-
-/* Переключение вкладок */
-.tab-content {
-    display: none; /* По умолчанию скрыты */
-}
-
-.tab-content.active {
-    display: block; /* Показываем только активную */
-}
-
-/* Оформление текста доков */
-.tab-content h2 {
-    margin-bottom: 15px;
-    color: #1e293b;
-    border-bottom: 2px solid #e2e8f0;
-    padding-bottom: 8px;
-}
-
-.tab-content p {
-    line-height: 1.6;
-    margin-bottom: 15px;
-    color: #475569;
-}
-
-/* Блок плашки info */
-.callout.info {
-    background-color: #377aa7;
-    padding: 12px 16px;
-    margin: 20px 0;
-    border-radius: 0 4px 4px 0;
-}
-
-/* Заглушка под WebGL */
-.webgl-frame-placeholder {
-    width: 100%;
-    height: 400px;
-    background-color: #0f172a;
-    color: #94a3b8;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 8px;
-    margin-top: 15px;
-}
-
-/* Подвал */
-.doc-footer {
-    background-color: #1e293b;
-    color: #94a3b8;
-    text-align: center;
-    padding: 15px;
-    font-size: 0.85rem;
-}
-
-/* Ряд из трёх адаптивных карточек */
+/* Практика 7.1. Три карточки glassmorphism с градиентом сзади и @keyframes */
 .glass-cards-row {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    align-items: center;
-    gap: calc(var(--card-gap) + 1rem);
-    margin-top: 2.5rem;
-    padding: 1.5rem 0.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: calc(var(--card-gap) + 0.75rem);
+  padding: 1.75rem 0.5rem;
 }
 
 .glass-card {
-    position: relative;
-    width: min(100%, 19rem);
-    min-height: 18rem;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    z-index: 1;
+  position: relative;
+  flex: 1 1 min(100%, 16rem);
+  max-width: 19rem;
+  min-height: 17.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1;
 }
 
-/* Наклонный градиентный элемент сзади */
 .glass-card::before {
-    content: "";
-    position: absolute;
-    top: -1.5rem;
-    left: 22%;
-    width: 52%;
-    height: calc(100% + 3rem);
-    background: linear-gradient(160deg, var(--grad-1), var(--grad-2));
-    border-radius: var(--card-radius);
-    transform: skewX(-14deg);
-    box-shadow: 0 0 2.2rem var(--glow-color);
-    transition: transform 0.45s ease, box-shadow 0.45s ease;
-    z-index: 0;
+  content: "";
+  position: absolute;
+  top: -1.1rem;
+  left: 22%;
+  width: 52%;
+  height: calc(100% + 2.2rem);
+  background: linear-gradient(160deg, var(--grad-1), var(--grad-2));
+  border-radius: var(--card-radius);
+  transform: skewX(-14deg);
+  box-shadow: 0 0 2rem var(--glow-color);
+  transition: transform 0.45s ease, box-shadow 0.45s ease;
+  z-index: 0;
 }
 
-/* Меньшие квадраты, перемещающиеся при наведении */
 .glass-card::after {
-    content: "";
-    position: absolute;
-    top: -1rem;
-    right: 12%;
-    width: 3.5rem;
-    height: 3.5rem;
-    background: rgba(255, 255, 255, 0.14);
-    backdrop-filter: var(--glass-blur);
-    -webkit-backdrop-filter: var(--glass-blur);
-    border: 1px solid var(--glass-border);
-    border-radius: 0.5rem;
-    opacity: 0;
-    pointer-events: none;
-    z-index: 2;
+  content: "";
+  position: absolute;
+  top: -0.8rem;
+  right: 12%;
+  width: 3.25rem;
+  height: 3.25rem;
+  background: rgba(255, 255, 255, 0.14);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  border-radius: 0.5rem;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 2;
 }
 
-/* Стеклянный блок с текстом поверх градиента */
 .glass-card-body {
-    position: relative;
-    z-index: 1;
-    width: 100%;
-    padding: 1.5rem;
-    background: var(--glass-bg);
-    backdrop-filter: var(--glass-blur);
-    -webkit-backdrop-filter: var(--glass-blur);
-    border: 1px solid var(--glass-border);
-    border-radius: var(--card-radius);
-    box-shadow: 0 0.75rem 2rem rgba(0, 0, 0, 0.35);
-    transition: transform 0.4s ease;
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  padding: 1.35rem;
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--card-radius);
+  box-shadow: 0 0.75rem 2rem rgba(0, 0, 0, 0.35);
+  transition: transform 0.4s ease;
 }
 
 .glass-card-body h3 {
-    color: var(--text-light);
-    font-size: clamp(1.1rem, 1.4vw, 1.35rem);
-    margin-bottom: 0.6rem;
+  color: var(--text);
+  font-size: 1.08rem;
+  margin-bottom: 0.55rem;
 }
 
 .glass-card-body p {
-    color: var(--text-muted);
-    font-size: 0.9rem;
-    line-height: 1.45;
-    margin-bottom: 1rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.45;
+  margin-bottom: 1rem;
 }
 
 .glass-btn {
-    display: inline-block;
-    padding: 0.45rem 0.9rem;
-    background: #ffffff;
-    color: #111827;
-    font-size: 0.85rem;
-    font-weight: 600;
-    text-decoration: none;
-    border-radius: 0.35rem;
-    transition: transform 0.2s ease;
+  display: inline-block;
+  padding: 0.45rem 0.9rem;
+  background: #ffffff;
+  color: #111827;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: var(--radius);
+  transition: transform 0.2s ease, background 0.2s ease;
 }
 
 .glass-btn:hover {
-    transform: translateY(-0.1rem);
+  color: #111827;
+  background: #e2e8f0;
+  transform: translateY(-0.1rem);
 }
 
-/* Покадровая анимация перемещения квадрата */
 @keyframes floatSquare {
-    0% {
-        transform: translate(0, 0) scale(0.95);
-    }
-    50% {
-        transform: translate(calc(var(--card-gap) * -0.4), 1.2rem) scale(1.05);
-    }
-    100% {
-        transform: translate(0.6rem, 2.2rem) scale(1);
-    }
+  0% {
+    transform: translate(0, 0) scale(0.95);
+  }
+  50% {
+    transform: translate(calc(var(--card-gap) * -0.4), 1.1rem) scale(1.05);
+  }
+  100% {
+    transform: translate(0.6rem, 2rem) scale(1);
+  }
 }
 
-/* Включаем анимацию при наведении на карточку */
 .glass-card:hover::after {
-    opacity: 1;
-    animation: floatSquare 1.8s ease-in-out infinite alternate;
+  opacity: 1;
+  animation: floatSquare 1.8s ease-in-out infinite alternate;
 }
 
 .glass-card:hover::before {
-    transform: skewX(-8deg) scale(1.03);
+  transform: skewX(-8deg) scale(1.03);
 }
 
 .glass-card:hover .glass-card-body {
-    transform: translateY(-0.25rem);
+  transform: translateY(-0.25rem);
 }
 
-
-/* Контейнер кнопок соцсетей */
-.social-buttons {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    align-items: center;
-    gap: clamp(1rem, 4vw, 3rem);
-    margin-top: 0.75rem;
-}
-
-.social-btn {
-    position: relative;
-    width: var(--social-size);
-    height: var(--social-size);
-    border-radius: 50%;
-    background-color: var(--social-bg);
-    color: var(--social-color);
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    text-decoration: none;
-    overflow: hidden;
-    cursor: pointer;
-    box-shadow: 0 0.25rem 0.75rem rgba(0, 0, 0, 0.35);
-    transition: transform 0.3s var(--social-ease), box-shadow 0.3s var(--social-ease);
-}
-
-/* Градиентный слой, который наполняется сверху вниз */
-.social-btn::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: var(--social-grad);
-    transform: translateY(-100%);
-    transition: transform 0.45s var(--social-ease);
-    z-index: 0;
-}
-
-.social-icon {
-    position: relative;
-    z-index: 1;
-    font-size: calc(var(--social-size) * 0.36);
-    font-weight: 700;
-    line-height: 1;
-}
-
-.social-btn:hover {
-    cursor: pointer;
-    transform: translateY(-0.15rem);
-    box-shadow: 0 0.5rem 1.25rem rgba(0, 0, 0, 0.45);
-}
-
-.social-btn:hover::before {
-    transform: translateY(0);
-}
-
-
-/* Контейнер формы с анимированными квадратами */
-.auth-stage {
-    position: relative;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    min-height: clamp(26rem, 65vh, 42rem);
-    padding: clamp(1.5rem, 4vw, 3rem) 1rem;
-    margin-top: 2rem;
-    border-radius: 1rem;
-    background-color: #1c2026;
-    overflow: hidden;
-    isolation: isolate;
-}
-
-/* Первый набор квадратов через ::before */
-.auth-stage::before {
-    content: "";
-    position: absolute;
-    top: 12%;
-    left: 16%;
-    width: var(--square-base);
-    height: var(--square-base);
-    border-radius: 0.6rem;
-    background: rgba(255, 255, 255, 0.08);
-    box-shadow:
-        calc(var(--square-offset-x) * 3.2) calc(var(--square-offset-y) * 0.4) 0 calc(var(--square-base) * 0.25) rgba(255, 255, 255, 0.06),
-        calc(var(--square-offset-x) * 2.6) calc(var(--square-offset-y) * 3.4) 0 calc(var(--square-base) * -0.1) rgba(255, 255, 255, 0.07);
-    backdrop-filter: blur(0.35rem);
-    -webkit-backdrop-filter: blur(0.35rem);
-    animation: driftSquaresPrimary 9s ease-in-out infinite alternate;
-    z-index: 0;
-    pointer-events: none;
-}
-
-/* Второй квадрат/слой через ::after */
-.auth-stage::after {
-    content: "";
-    position: absolute;
-    bottom: 10%;
-    left: 38%;
-    width: calc(var(--square-base) * 0.75);
-    height: calc(var(--square-base) * 0.75);
-    border-radius: 0.5rem;
-    background: rgba(255, 255, 255, 0.07);
-    box-shadow:
-        calc(var(--square-offset-x) * -1.4) calc(var(--square-offset-y) * -3.6) 0 calc(var(--square-base) * 0.15) rgba(255, 255, 255, 0.05);
-    backdrop-filter: blur(0.3rem);
-    -webkit-backdrop-filter: blur(0.3rem);
-    animation: driftSquaresSecondary 11s ease-in-out infinite alternate;
-    z-index: 0;
-    pointer-events: none;
-}
-
-/* Стеклянная карточка формы */
-.glass-auth-card {
-    position: relative;
-    z-index: 1;
-    width: min(100%, 24rem);
-    padding: clamp(1.5rem, 4vw, 2.5rem);
-    border-radius: 1rem;
-    background: var(--auth-glass-bg);
-    backdrop-filter: blur(0.85rem);
-    -webkit-backdrop-filter: blur(0.85rem);
-    border: 1px solid var(--auth-glass-border);
-    box-shadow: 0 1rem 2.5rem rgba(0, 0, 0, 0.45);
-    color: #f8fafc;
-}
-
-.glass-auth-card h2 {
-    display: inline-block;
-    font-size: clamp(1.25rem, 2vw, 1.5rem);
-    margin-bottom: 1.5rem;
-    padding-bottom: 0.4rem;
-    color: #ffffff;
-    border-bottom: 2px solid #ffffff;
-}
-
-.auth-field {
-    margin-bottom: 1rem;
-}
-
-.auth-field input {
-    width: 100%;
-    padding: 0.8rem 1rem;
-    border: none;
-    border-radius: 999px;
-    background: rgba(255, 255, 255, 0.14);
-    color: #ffffff;
-    font-size: 0.95rem;
-    outline: none;
-    transition: background 0.25s ease, box-shadow 0.25s ease;
-}
-
-.auth-field input::placeholder {
-    color: rgba(255, 255, 255, 0.55);
-}
-
-.auth-field input:focus {
-    background: rgba(255, 255, 255, 0.2);
-    box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.55);
-}
-
-.auth-submit {
-    margin-top: 0.4rem;
-    padding: 0.55rem 1.4rem;
-    border: none;
-    border-radius: 0.55rem;
-    background: #ffffff;
-    color: #111827;
-    font-size: 0.9rem;
-    font-weight: 700;
-    cursor: pointer;
-    transition: transform 0.2s ease, background 0.2s ease;
-}
-
-.auth-submit:hover {
-    transform: translateY(-0.1rem);
-    background: #f1f5f9;
-}
-
-.auth-links {
-    margin-top: 1.25rem;
-    font-size: 0.85rem;
-    line-height: 1.5;
-    color: #cbd5e1;
-}
-
-.auth-links a {
-    color: var(--auth-accent);
-    text-decoration: none;
-    font-weight: 600;
-}
-
-.auth-links a:hover {
-    text-decoration: underline;
-}
-
-.visually-hidden {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip: rect(0 0 0 0);
-    white-space: nowrap;
-}
-
-/* Покадровая анимация перемещения с использованием transform и calc() */
-@keyframes driftSquaresPrimary {
-    0% {
-        transform: translate(0, 0) rotate(0deg);
-    }
-    33% {
-        transform: translate(calc(var(--square-offset-x) * 0.6), calc(var(--square-offset-y) * -0.5)) rotate(4deg);
-    }
-    66% {
-        transform: translate(calc(var(--square-offset-x) * -0.4), calc(var(--square-offset-y) * 0.7)) rotate(-3deg);
-    }
-    100% {
-        transform: translate(calc(var(--square-offset-x) * 0.5), calc(var(--square-offset-y) * 0.4)) rotate(2deg);
-    }
-}
-
-@keyframes driftSquaresSecondary {
-    0% {
-        transform: translate(0, 0) rotate(0deg);
-    }
-    50% {
-        transform: translate(calc(var(--square-offset-x) * -0.7), calc(var(--square-offset-y) * -0.6)) rotate(-5deg);
-    }
-    100% {
-        transform: translate(calc(var(--square-offset-x) * 0.6), calc(var(--square-offset-y) * -0.3)) rotate(4deg);
-    }
-}
-
-
-/* Ряд карточек на Flexbox */
+/* Практика 7.4. Три карточки на Flexbox с filter, transition и transform */
 .focus-cards-row {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    align-items: stretch;
-    gap: var(--focus-gap);
-    margin-top: 2.5rem;
-    padding: clamp(1.25rem, 3vw, 2.5rem);
-    border-radius: 1rem;
-    background: linear-gradient(110deg, #f59e0b 0%, #ec4899 52%, #9333ea 100%);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: stretch;
+  gap: var(--focus-gap);
+  padding: clamp(1.1rem, 2.5vw, 1.75rem);
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  background: linear-gradient(110deg, #f59e0b 0%, #ec4899 52%, #9333ea 100%);
 }
 
 .focus-card {
-    flex: 1 1 min(100%, 16rem);
-    max-width: 19rem;
-    background-color: #ffffff;
-    border-radius: 0.9rem;
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
-    box-shadow: 0 0.75rem 1.75rem rgba(15, 23, 42, 0.25);
-    transition: transform var(--focus-transition), filter var(--focus-transition), box-shadow var(--focus-transition);
+  flex: 1 1 min(100%, 15.5rem);
+  max-width: 19rem;
+  background-color: #ffffff;
+  border-radius: 0.75rem;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 0.75rem 1.75rem rgba(15, 23, 42, 0.25);
+  transition: transform var(--focus-transition), filter var(--focus-transition), box-shadow var(--focus-transition);
 }
 
 .focus-card-top {
-    background: var(--accent-grad);
-    color: #ffffff;
-    font-size: clamp(1.6rem, 2.5vw, 2.2rem);
-    font-weight: 800;
-    text-align: center;
-    padding: 1.5rem 1rem 2.25rem;
-    border-bottom-left-radius: 50% 1.4rem;
-    border-bottom-right-radius: 50% 1.4rem;
+  background: var(--accent-grad);
+  color: #ffffff;
+  font-size: clamp(1.5rem, 2.4vw, 2rem);
+  font-weight: 800;
+  text-align: center;
+  padding: 1.25rem 1rem 2rem;
+  border-bottom-left-radius: 50% 1.3rem;
+  border-bottom-right-radius: 50% 1.3rem;
 }
 
 .focus-card-body {
-    flex: 1;
-    padding: 1.4rem 1.25rem 1.6rem;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
+  flex: 1;
+  padding: 1.25rem 1.15rem 1.4rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
 }
 
 .focus-card-body h3 {
-    color: #1e293b;
-    font-size: 1.1rem;
-    margin-bottom: 0.6rem;
+  color: #1e293b;
+  font-size: 1.05rem;
+  margin-bottom: 0.5rem;
 }
 
 .focus-card-body p {
-    color: #475569;
-    font-size: 0.88rem;
-    line-height: 1.45;
-    margin-bottom: 1.25rem;
+  color: #475569;
+  font-size: 0.88rem;
+  line-height: 1.45;
+  margin-bottom: 1.1rem;
 }
 
 .focus-btn {
-    margin-top: auto;
-    padding: 0.45rem 1.1rem;
-    border-radius: 999px;
-    background: var(--accent-solid);
-    color: #ffffff;
-    font-size: 0.85rem;
-    font-weight: 600;
-    text-decoration: none;
-    transition: transform 0.2s ease, opacity 0.2s ease;
+  margin-top: auto;
+  padding: 0.42rem 1.05rem;
+  border-radius: 999px;
+  background: var(--accent-solid);
+  color: #ffffff;
+  font-size: 0.84rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform 0.2s ease, opacity 0.2s ease;
 }
 
 .focus-btn:hover {
-    opacity: 0.9;
-    transform: translateY(-0.1rem);
+  color: #ffffff;
+  opacity: 0.9;
+  transform: translateY(-0.1rem);
 }
 
-/* Когда курсор над рядом — приглушаем и размываем все карточки */
 .focus-cards-row:hover .focus-card {
-    filter: var(--focus-blur) var(--focus-dim);
-    transform: scale(0.97);
+  filter: var(--focus-blur) var(--focus-dim);
+  transform: scale(0.97);
 }
 
-/* А ту карточку, на которую навели напрямую — возвращаем в фокус и приподнимаем */
 .focus-cards-row .focus-card:hover {
-    filter: none;
-    transform: translateY(-0.5rem) scale(1.03);
-    box-shadow: 0 1.25rem 2.5rem rgba(15, 23, 42, 0.38);
-    z-index: 2;
+  filter: none;
+  transform: translateY(-0.4rem) scale(1.03);
+  box-shadow: 0 1.25rem 2.5rem rgba(15, 23, 42, 0.38);
+  z-index: 2;
 }
 
-/* Ряд карточек с бегущими лучами по контуру */
+/* Практика 7.5. Три карточки с бегущими лучами по контуру (::before) */
 .beam-cards-row {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    align-items: stretch;
-    gap: var(--beam-gap);
-    margin-top: 2.5rem;
-    padding: clamp(1.5rem, 3vw, 2.5rem) clamp(1rem, 2.5vw, 2rem);
-    border-radius: 1rem;
-    background-color: #191d24;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: stretch;
+  gap: var(--beam-gap);
+  padding: clamp(1.1rem, 2.5vw, 1.75rem);
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  background-color: var(--field);
 }
 
 .beam-card {
-    position: relative;
-    flex: 1 1 min(100%, 16.5rem);
-    max-width: 20rem;
-    min-height: 21rem;
-    padding: 0.18rem;
-    border-radius: 0.65rem;
-    background: linear-gradient(90deg, #241744 0%, #241744 50%, #120929 50%, #120929 100%);
-    overflow: hidden;
-    display: flex;
-    transition: transform 0.35s var(--beam-ease), filter 0.35s var(--beam-ease), box-shadow 0.35s var(--beam-ease);
+  position: relative;
+  flex: 1 1 min(100%, 15.5rem);
+  max-width: 19rem;
+  min-height: 19rem;
+  padding: 0.18rem;
+  border-radius: 0.65rem;
+  background: linear-gradient(90deg, #241744 0%, #241744 50%, #120929 50%, #120929 100%);
+  overflow: hidden;
+  display: flex;
+  transition: transform 0.35s var(--beam-ease), filter 0.35s var(--beam-ease), box-shadow 0.35s var(--beam-ease);
 }
 
-/* Светящийся луч, движущийся по границе карточки при наведении */
 .beam-card::before {
-    content: "";
-    position: absolute;
-    inset: -60%;
-    background: conic-gradient(
-        from 0deg,
-        transparent 0deg 65deg,
-        var(--beam-color) 95deg 115deg,
-        transparent 145deg 245deg,
-        var(--beam-color) 275deg 295deg,
-        transparent 325deg 360deg
-    );
-    opacity: 0;
-    transition: opacity 0.35s ease;
-    z-index: 0;
-    pointer-events: none;
+  content: "";
+  position: absolute;
+  inset: -60%;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg 65deg,
+    var(--beam-color) 95deg 115deg,
+    transparent 145deg 245deg,
+    var(--beam-color) 275deg 295deg,
+    transparent 325deg 360deg
+  );
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  z-index: 0;
+  pointer-events: none;
 }
 
 .beam-card-inner {
-    position: relative;
-    z-index: 1;
-    flex: 1;
-    padding: clamp(1.5rem, 3vw, 2.2rem) clamp(1.1rem, 2.5vw, 1.5rem);
-    border-radius: 0.5rem;
-    background: linear-gradient(90deg, rgba(36, 23, 68, 0.96) 0%, rgba(36, 23, 68, 0.96) 50%, rgba(18, 9, 41, 0.98) 50%, rgba(18, 9, 41, 0.98) 100%);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    overflow: hidden;
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  padding: 1.5rem 1.2rem;
+  border-radius: 0.5rem;
+  background: linear-gradient(90deg, rgba(36, 23, 68, 0.96) 0%, rgba(36, 23, 68, 0.96) 50%, rgba(18, 9, 41, 0.98) 50%, rgba(18, 9, 41, 0.98) 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  overflow: hidden;
 }
 
-/* Фоновый крупный номер карточки */
 .beam-card-inner::after {
-    content: var(--card-num);
-    position: absolute;
-    top: 1.4rem;
-    right: 1rem;
-    font-size: clamp(2.5rem, 4vw, 3.6rem);
-    font-weight: 800;
-    line-height: 1;
-    color: rgba(56, 189, 248, 0.08);
-    pointer-events: none;
-    transition: color 0.35s ease;
+  content: var(--card-num);
+  position: absolute;
+  top: 1.1rem;
+  right: 0.9rem;
+  font-size: clamp(2.2rem, 3.5vw, 3.1rem);
+  font-weight: 800;
+  line-height: 1;
+  color: rgba(56, 189, 248, 0.1);
+  pointer-events: none;
+  transition: color 0.35s ease;
 }
 
 .beam-card-inner h3 {
-    position: relative;
-    z-index: 1;
-    color: #f8fafc;
-    font-size: clamp(1.1rem, 1.5vw, 1.3rem);
-    margin-bottom: 1rem;
+  position: relative;
+  z-index: 1;
+  color: #f8fafc;
+  font-size: 1.1rem;
+  margin-bottom: 0.75rem;
 }
 
 .beam-card-inner p {
-    position: relative;
-    z-index: 1;
-    color: #cbd5e1;
-    font-size: 0.88rem;
-    line-height: 1.5;
-    margin-bottom: 1.5rem;
+  position: relative;
+  z-index: 1;
+  color: #cbd5e1;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  margin-bottom: 1.25rem;
 }
 
 .beam-btn {
-    position: relative;
-    z-index: 1;
-    padding: 0.5rem 1.15rem;
-    background: #ffffff;
-    color: #0f172a;
-    font-size: 0.78rem;
-    font-weight: 700;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    text-decoration: none;
-    border-radius: 0.25rem;
-    transition: transform 0.2s ease, background 0.2s ease;
+  position: relative;
+  z-index: 1;
+  margin-top: auto;
+  padding: 0.45rem 1rem;
+  background: #ffffff;
+  color: #0f172a;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border-radius: 0.25rem;
+  transition: transform 0.2s ease, background 0.2s ease;
 }
 
 .beam-btn:hover {
-    transform: translateY(-0.1rem);
-    background: #e2e8f0;
+  color: #0f172a;
+  transform: translateY(-0.1rem);
+  background: #e2e8f0;
 }
 
 @keyframes borderBeamFlow {
-    0% {
-        transform: rotate(0deg);
-    }
-    100% {
-        transform: rotate(360deg);
-    }
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
 }
 
-/* При наведении на ряд остальные карточки приглушаются */
 .beam-cards-row:hover .beam-card {
-    filter: brightness(0.55) saturate(0.75);
-    transform: scale(0.98);
+  filter: brightness(0.55) saturate(0.75);
+  transform: scale(0.98);
 }
 
-/* Выбранная карточка становится ярче и запускает поток лучей по границе */
 .beam-cards-row .beam-card:hover {
-    filter: brightness(1.15) saturate(1.15);
-    transform: translateY(-0.35rem) scale(1.02);
-    box-shadow: 0 0 1.6rem rgba(59, 130, 246, 0.35);
-    z-index: 2;
+  filter: brightness(1.15) saturate(1.15);
+  transform: translateY(-0.3rem) scale(1.02);
+  box-shadow: 0 0 1.6rem rgba(59, 130, 246, 0.35);
+  z-index: 2;
 }
 
 .beam-cards-row .beam-card:hover::before {
-    opacity: 1;
-    animation: borderBeamFlow var(--beam-speed) linear infinite;
+  opacity: 1;
+  animation: borderBeamFlow var(--beam-speed) linear infinite;
 }
 
 .beam-cards-row .beam-card:hover .beam-card-inner::after {
-    color: rgba(59, 130, 246, 0.45);
+  color: rgba(59, 130, 246, 0.45);
+}
+
+/* Практика 7.3. Форма регистрации в стиле glassmorphism с анимированными квадратами (calc(), var(), transform) */
+.auth-stage {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  max-width: 760px;
+  min-height: clamp(24rem, 55vh, 34rem);
+  padding: clamp(1.5rem, 4vw, 2.5rem) 1rem;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  background-color: var(--field);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.auth-stage::before {
+  content: "";
+  position: absolute;
+  top: 12%;
+  left: 14%;
+  width: var(--square-base);
+  height: var(--square-base);
+  border-radius: 0.6rem;
+  background: rgba(255, 255, 255, 0.08);
+  box-shadow:
+    calc(var(--square-offset-x) * 3.2) calc(var(--square-offset-y) * 0.4) 0 calc(var(--square-base) * 0.25) rgba(255, 255, 255, 0.06),
+    calc(var(--square-offset-x) * 2.6) calc(var(--square-offset-y) * 3.4) 0 calc(var(--square-base) * -0.1) rgba(255, 255, 255, 0.07);
+  backdrop-filter: blur(0.35rem);
+  -webkit-backdrop-filter: blur(0.35rem);
+  animation: driftSquaresPrimary 9s ease-in-out infinite alternate;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.auth-stage::after {
+  content: "";
+  position: absolute;
+  bottom: 10%;
+  left: 38%;
+  width: calc(var(--square-base) * 0.75);
+  height: calc(var(--square-base) * 0.75);
+  border-radius: 0.5rem;
+  background: rgba(255, 255, 255, 0.07);
+  box-shadow:
+    calc(var(--square-offset-x) * -1.4) calc(var(--square-offset-y) * -3.6) 0 calc(var(--square-base) * 0.15) rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(0.3rem);
+  -webkit-backdrop-filter: blur(0.3rem);
+  animation: driftSquaresSecondary 11s ease-in-out infinite alternate;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.glass-auth-card {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 24rem);
+  padding: clamp(1.4rem, 3.5vw, 2.2rem);
+  border-radius: 0.85rem;
+  background: var(--auth-glass-bg);
+  backdrop-filter: blur(0.85rem);
+  -webkit-backdrop-filter: blur(0.85rem);
+  border: 1px solid var(--auth-glass-border);
+  box-shadow: 0 1rem 2.5rem rgba(0, 0, 0, 0.45);
+  color: var(--text);
+}
+
+.glass-auth-card h2 {
+  display: inline-block;
+  font-size: clamp(1.2rem, 1.9vw, 1.45rem);
+  margin-bottom: 1.25rem;
+  padding-bottom: 0.35rem;
+  color: #ffffff;
+  border-bottom: 2px solid var(--accent);
+}
+
+.auth-field {
+  margin-bottom: 0.9rem;
+}
+
+.auth-field input {
+  width: 100%;
+  padding: 0.7rem 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  font-size: 0.94rem;
+}
+
+.auth-field input::placeholder {
+  color: rgba(255, 255, 255, 0.58);
+}
+
+.auth-field input:focus {
+  background: rgba(255, 255, 255, 0.18);
+  border-color: var(--link);
+}
+
+.auth-submit {
+  margin-top: 0.3rem;
+  padding: 0.5rem 1.35rem;
+  border: none;
+  border-radius: var(--radius);
+  background: #ffffff;
+  color: #111827;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.auth-submit:hover {
+  background: #e2e8f0;
+  transform: translateY(-0.1rem);
+}
+
+.glass-auth-card .form-status {
+  margin-top: 0.65rem;
+}
+
+.auth-links {
+  margin-top: 1.1rem;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.auth-links a {
+  color: var(--auth-accent);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.auth-links a:hover {
+  text-decoration: underline;
+}
+
+@keyframes driftSquaresPrimary {
+  0% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  33% {
+    transform: translate(calc(var(--square-offset-x) * 0.6), calc(var(--square-offset-y) * -0.5)) rotate(4deg);
+  }
+  66% {
+    transform: translate(calc(var(--square-offset-x) * -0.4), calc(var(--square-offset-y) * 0.7)) rotate(-3deg);
+  }
+  100% {
+    transform: translate(calc(var(--square-offset-x) * 0.5), calc(var(--square-offset-y) * 0.4)) rotate(2deg);
+  }
+}
+
+@keyframes driftSquaresSecondary {
+  0% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate(calc(var(--square-offset-x) * -0.7), calc(var(--square-offset-y) * -0.6)) rotate(-5deg);
+  }
+  100% {
+    transform: translate(calc(var(--square-offset-x) * 0.6), calc(var(--square-offset-y) * -0.3)) rotate(4deg);
+  }
+}
+
+/* Практика 8.4. Четыре, две или одна колонка в заданных диапазонах. */
+.doc-footer { grid-area: footer; background: #222629; border-top: 1px solid var(--line); }
+.footer-inner {
+  width: min(100%, var(--page-width));
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) repeat(3, minmax(0, 1fr));
+  gap: var(--gap);
+  padding: 24px var(--padding);
+}
+.footer-inner > div { display: grid; align-content: start; justify-items: start; gap: 3px; font-size: .9rem; }
+.footer-inner p { color: var(--muted); }
+.footer-inner > div > a { position: relative; padding-inline: 11px 14px; text-decoration: none; transition: transform var(--speed), color var(--speed); }
+.footer-inner > div > a::before, .footer-inner > div > a::after { position: absolute; transition: opacity var(--speed), transform var(--speed); }
+.footer-inner > div > a::before { content: ""; left: 0; top: .7em; width: 5px; height: 2px; background: var(--accent); }
+.footer-inner > div > a::after { content: "›"; right: 0; opacity: 0; transform: translateX(-3px); }
+.footer-inner > div > a:hover, .footer-inner > div > a:focus-visible { transform: translateX(3px); }
+.footer-inner > div > a:hover::after, .footer-inner > div > a:focus-visible::after { opacity: 1; transform: translateX(0); }
+
+/* Практика 7.2. Три кнопки соцсетей в футере с градиентом сверху вниз и cursor */
+.social-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+}
+
+.social-btn {
+  position: relative;
+  width: var(--social-size);
+  height: var(--social-size);
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background-color: var(--social-bg);
+  color: var(--social-color);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.3s var(--social-ease), border-color 0.3s var(--social-ease);
+}
+
+.social-btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--social-grad);
+  transform: translateY(-100%);
+  transition: transform 0.45s var(--social-ease);
+  z-index: 0;
+}
+
+.social-icon {
+  position: relative;
+  z-index: 1;
+  font-size: calc(var(--social-size) * 0.36);
+  font-weight: 700;
+  line-height: 1;
+}
+
+.social-btn:hover {
+  cursor: pointer;
+  color: #ffffff;
+  border-color: transparent;
+  transform: translateY(-0.15rem);
+}
+
+.social-btn:hover::before {
+  transform: translateY(0);
+}
+
+@media (max-width: 1000px) {
+  :root { --sidebar-width: 208px; }
+  .footer-inner { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .feature-grid { grid-template-areas: "two two" "three scenes" "three code" "physics animation" "export export"; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto; }
+}
+@media (max-width: 768px) {
+  .doc-container { grid-template-areas: "main"; grid-template-columns: minmax(0, 1fr); border: 0; }
+  .sidebar { position: fixed; inset: 0 auto 0 0; z-index: 11; width: min(280px, 85vw); overflow: auto; transform: translateX(-100%); visibility: hidden; transition: transform var(--speed), visibility var(--speed); border-right: 1px solid var(--line); }
+  .sidebar-inner { position: static; padding-top: 25px; }
+  .sidebar.open { transform: translateX(0); visibility: visible; }
+  .sidebar-toggle { display: inline-flex; gap: 6px; align-items: center; background: var(--field); border-color: var(--line); padding-inline: 8px; font-size: .88rem; }
+  .menu-icon { display: inline-block; width: 13px; height: 9px; border-block: 1px solid currentColor; position: relative; }
+  .menu-icon::before { content: ""; position: absolute; inset: 3px 0 auto; border-top: 1px solid currentColor; }
+  .sidebar-open { overflow: hidden; }
+  .sidebar-open .sidebar-overlay { position: fixed; z-index: 10; inset: 0; display: block; background: #121517b3; }
+  .header-inner { min-height: 57px; flex-wrap: wrap; }
+  .header-topic, .header-link { display: none; }
+  .footer-inner { grid-template-columns: minmax(0, 1fr); }
+  .no-js .doc-container { grid-template-areas: "nav" "main"; }
+  .no-js .sidebar { position: static; width: auto; transform: none; visibility: visible; }
+  .no-js .sidebar-toggle { display: none; }
+}
+@media (max-width: 712px) {
+  .feedback-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 520px) {
+  .feature-grid { grid-template-areas: "two" "three" "scenes" "code" "physics" "animation" "export"; grid-template-columns: minmax(0, 1fr); }
+  .intro-links, .reference-list > div, .demo-layout { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .editor-figure figcaption { font-size: .79rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0s !important;
+    animation-duration: 0s !important;
+  }
+}
+
+.feature-scenes .feature-image { object-fit: contain; }
+.feature-2d .feature-image { object-fit: contain; background: #20494c; }
+.feature-physics .feature-image { object-fit: contain; }
+.feature-animation .feature-image { object-fit: contain; }
+.tool-icon { vertical-align: middle; margin-right: 7px; object-fit: contain; }
+.game-images { display: grid; width: 100%; gap: 6px; grid-template-columns: minmax(0, 4fr) minmax(0, 1fr); }
+.game-images img:first-child { object-fit: cover; background: var(--field); }
+.game-images img:last-child { background: #20494c; }
+@media (min-width: 1001px) {
+  .feature-3d .feature-image { height: 224px; }
+  .feature-code .feature-image { height: 208px; }
 }

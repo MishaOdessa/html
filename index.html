@@ -24,7 +24,9 @@
         </summary>
         <div class="notice-panel">
           <strong>Учебные уведомления</strong>
-          <p id="notice-status">Пока уведомлений нет.</p>
+          <p id="notice-status">Подсказки появляются каждые 3 секунды.</p>
+          <p id="notice-empty">Пока уведомлений нет.</p>
+          <ul id="notice-history" class="notice-history"></ul>
         </div>
       </details>
     </div>
@@ -46,6 +48,7 @@
           <a class="nav-item" href="#feedback"><span class="nav-num" aria-hidden="true">08</span>Обратная связь</a>
           <a class="nav-item" href="#account"><span class="nav-num" aria-hidden="true">09</span>Учебная панель</a>
           <a class="nav-item" href="#planner"><span class="nav-num" aria-hidden="true">10</span>План разработки</a>
+          <a class="nav-item" href="#task-list"><span class="nav-num" aria-hidden="true">11</span>Мой список задач</a>
         </nav>
       </div>
     </aside>
@@ -312,14 +315,90 @@
 
       <section id="planner" class="tab-content" aria-labelledby="planner-title">
         <h2 id="planner-title" class="section-title" tabindex="-1">План разработки проекта</h2>
-        <p class="lead">Прикиньте, сколько времени займёт прототип Godot. Добавляйте часы на отдельные этапы, например на подготовку сцены и тестирование.</p>
+        <p class="lead">Соберите план прототипа из задач и добавьте собственные работы. Часы в каталоге — условные учебные оценки.</p>
         <div class="utility-panel">
           <h3>Ручная оценка</h3>
           <div class="actions">
             <button type="button" id="add-hours">Добавить часы</button>
             <output id="effort-hours" aria-label="Ручная оценка">0 ч</output>
           </div>
-          <p id="effort-status" class="form-status" role="status">Введите положительное число часов.</p>
+          <p id="effort-status" class="form-status" role="status">Добавьте часы на работы вне каталога.</p>
+        </div>
+        <div class="planner-grid">
+          <div class="utility-panel task-panel">
+            <h3 id="catalog-title" tabindex="-1">Каталог задач</h3>
+            <div class="task-filters" aria-label="Фильтр и сортировка" role="group">
+              <label>От, ч <input type="number" id="hours-min" min="0" step="any" placeholder="0"></label>
+              <label>До, ч <input type="number" id="hours-max" min="0" step="any" placeholder="Любое"></label>
+              <label class="form-wide">Сортировка
+                <select id="task-sort">
+                  <option value="original">Порядок каталога</option>
+                  <option value="asc">Сначала меньше часов</option>
+                  <option value="desc">Сначала больше часов</option>
+                </select>
+              </label>
+            </div>
+            <div class="actions">
+              <button type="button" class="secondary compact" id="reset-filters">Сбросить фильтры</button>
+              <p id="catalog-status" class="form-status" role="status"></p>
+            </div>
+            <ul id="task-catalog" class="task-catalog"></ul>
+          </div>
+
+          <div class="utility-panel task-panel">
+            <h3>Выбранные задачи</h3>
+            <div class="plan-totals">
+              <div><span>По каталогу</span><output id="plan-hours" aria-label="Сумма часов по каталогу">0 ч</output></div>
+              <div><span>Общая оценка</span><output id="plan-total" aria-label="Сумма часов по каталогу и ручной оценке">0 ч</output></div>
+            </div>
+            <p id="plan-empty" class="form-status">План пока пуст. Добавьте задачи из каталога.</p>
+            <ul id="plan-list" class="plan-list"></ul>
+            <div class="actions">
+              <button type="button" class="secondary compact" id="clear-plan" disabled>Очистить задачи</button>
+            </div>
+            <template id="catalog-item-template">
+              <li class="catalog-row">
+                <div>
+                  <h4 class="task-name"></h4>
+                  <p class="task-meta"></p>
+                  <p class="task-description"></p>
+                </div>
+                <button type="button" class="secondary compact add-task">Добавить</button>
+              </li>
+            </template>
+            <template id="plan-item-template">
+              <li class="plan-row">
+                <div class="plan-row-heading">
+                  <div>
+                    <h4 class="task-name"></h4>
+                    <p class="task-meta"></p>
+                  </div>
+                  <button type="button" class="secondary compact remove-task">
+                    <span class="trash-icon" aria-hidden="true"></span>Удалить
+                  </button>
+                </div>
+                <div class="quantity">
+                  <button type="button" class="secondary compact decrease-task">−</button>
+                  <output class="task-quantity"></output>
+                  <button type="button" class="secondary compact increase-task">+</button>
+                </div>
+                <div class="replace-controls">
+                  <label>Заменить задачу <select class="replacement"></select></label>
+                  <button type="button" class="secondary compact replace-task" disabled>Заменить</button>
+                </div>
+              </li>
+            </template>
+          </div>
+        </div>
+      </section>
+
+      <section id="task-list" class="tab-content" aria-labelledby="task-list-title">
+        <h2 id="task-list-title" class="section-title" tabindex="-1">Мой список задач</h2>
+        <p class="lead">Запишите, что нужно сделать в Godot. Вводите по одному пункту. Нажмите Esc или оставьте поле пустым, чтобы закончить.</p>
+        <div class="utility-panel">
+          <div class="actions"><button type="button" id="make-list">Добавить пункты</button></div>
+          <p class="form-status" id="task-list-empty">Список пока пуст.</p>
+          <ul id="my-tasks" class="personal-tasks"></ul>
         </div>
       </section>
     </main>
@@ -334,7 +413,11 @@
     </div>
   </footer>
 
+  <div id="toast-stack" class="toast-stack" role="status"></div>
+
   <script src="site.js" defer></script>
   <script src="practice.js" defer></script>
+  <script src="notifications.js" defer></script>
+  <script src="planner.js" defer></script>
 </body>
 </html>

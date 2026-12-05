@@ -289,7 +289,7 @@ function formatHours(hours) {
   document.querySelector('#add-hours').addEventListener('click', () => {
     document.querySelector('#effort-status').textContent = effort.read();
     output.value = formatHours(effort.value);
-    output.dispatchEvent(new Event('hours-updated', { bubbles: true }));
+    output.dispatchEvent(new CustomEvent('hours-updated', { detail: effort.value }));
   });
 })();
 
